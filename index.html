@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DRAIPL – Field Management System</title>
+
+<!-- ══ PWA Meta Tags ══ -->
+<meta name="application-name" content="DRAIPL FMS">
+<meta name="description" content="DRAIPL Field Management System – RFA & Purchase Indent">
+<meta name="theme-color" content="#1a2744">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DRAIPL FMS">
+<meta name="msapplication-TileColor" content="#1a2744">
+<meta name="msapplication-tap-highlight" content="no">
+
+<!-- ══ PWA Icons (inline SVG as data URI) ══ -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><rect x='10' y='8' width='80' height='3' rx='1' fill='%23c0392b'/><text x='50' y='58' font-family='serif' font-size='36' font-weight='bold' fill='white' text-anchor='middle'>DR</text><text x='50' y='78' font-family='sans-serif' font-size='11' fill='%23aac' text-anchor='middle'>INFRACON</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><rect x='10' y='8' width='80' height='3' rx='1' fill='%23c0392b'/><text x='50' y='58' font-family='serif' font-size='36' font-weight='bold' fill='white' text-anchor='middle'>DR</text><text x='50' y='78' font-family='sans-serif' font-size='11' fill='%23aac' text-anchor='middle'>INFRACON</text></svg>">
+
+<!-- ══ PWA Manifest (inline) ══ -->
+<link rel="manifest" href="data:application/manifest+json,{
+  %22name%22:%22DRAIPL Field Management System%22,
+  %22short_name%22:%22DRAIPL FMS%22,
+  %22description%22:%22RFA and Purchase Indent Management%22,
+  %22start_url%22:%22.%2F%22,
+  %22display%22:%22standalone%22,
+  %22orientation%22:%22portrait%22,
+  %22background_color%22:%22%231a2744%22,
+  %22theme_color%22:%22%231a2744%22,
+  %22icons%22:[{%22src%22:%22data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='62' font-family='serif' font-size='40' font-weight='bold' fill='white' text-anchor='middle'>DR</text></svg>%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22}]
+}">
+
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a2e;--paper:#fdfcf8;--tint:#f0ede4;--lb:#c8c5ba;
+  --hbg:#1a2744;--sub:#2c3e6b;--acc:#c0392b;
+  --rfa:#1a6b3a;--rfa-l:#e8f5ee;
+  --ind:#2c3e6b;--ind-l:#e8ecf8;
+  --ok:#27ae60;--warn:#e67e22;--info:#2980b9;
+  --row-alt:#f7f5ef;--inp:#fffef9;
+  --sh:0 4px 24px rgba(26,39,68,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',sans-serif;background:#dfe3ec;color:var(--ink);min-height:100vh}
+
+/* ═══ APP BAR ═══ */
+.app-bar{background:var(--hbg);color:#fff;padding:0 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,0.3);height:52px;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.brand .logo{width:30px;height:30px;background:var(--acc);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-weight:700;font-size:12px;color:#fff}
+.brand h1{font-family:'Libre Baskerville',serif;font-size:13px;letter-spacing:0.3px;line-height:1.2}
+.brand h1 span{display:block;font-size:9px;font-weight:400;color:#7a9bc0;letter-spacing:1px;text-transform:uppercase;font-family:'Source Sans 3',sans-serif}
+.bar-mid{display:flex;align-items:center;gap:4px;flex:1;justify-content:center}
+.mtab{padding:6px 14px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.6);cursor:pointer;background:none;border:none;border-radius:5px;transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.mtab:hover{color:#fff;background:rgba(255,255,255,0.1)}
+.mtab.active{color:#fff;background:rgba(255,255,255,0.16)}
+.mtab.rfa-tab.active{background:rgba(26,107,58,0.75)}
+.mtab.ind-tab.active{background:rgba(44,62,107,0.75)}
+.bar-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.icon-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;width:32px;height:32px;border-radius:5px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.icon-btn:hover{background:var(--acc)}
+
+/* ═══ VIEWS ═══ */
+.view{display:none;min-height:calc(100vh - 52px)}
+.view.active{display:block}
+
+/* ═══ BUTTONS ═══ */
+.btn{padding:7px 15px;border-radius:4px;border:none;font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.18s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn-primary{background:var(--hbg);color:#fff}.btn-primary:hover{background:var(--acc)}
+.btn-success{background:var(--ok);color:#fff}.btn-success:hover{background:#219a52}
+.btn-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--lb)}.btn-ghost:hover{background:var(--tint)}
+.btn-warn{background:#fff3e0;color:var(--warn);border:1px solid #f5cba7}.btn-warn:hover{background:var(--warn);color:#fff}
+.btn-purple{background:#4a2070;color:#fff}.btn-purple:hover{background:#6b2fa0}
+.btn-danger{background:#fde8e6;color:var(--acc);border:1px solid #f5c5bf}.btn-danger:hover{background:var(--acc);color:#fff}
+.btn-rfa{background:var(--rfa);color:#fff}.btn-rfa:hover{background:#1f8040}
+.btn-sm{padding:4px 10px;font-size:11.5px}
+
+/* ═══ HOME ═══ */
+.home-wrap{padding:24px 20px 40px;max-width:1100px;margin:0 auto}
+.home-hero{background:linear-gradient(135deg,#1a2744,#2c3e6b);border-radius:10px;padding:24px 28px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden}
+.home-hero::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:rgba(255,255,255,0.04);border-radius:50%}
+.home-hero h2{font-family:'Libre Baskerville',serif;font-size:20px;margin-bottom:3px}
+.home-hero p{font-size:12px;color:#7a9bc0}
+.hero-date{position:absolute;right:24px;top:24px;text-align:right;font-size:11px;color:#7a9bc0}
+.hero-date strong{display:block;font-size:15px;color:#fff;font-family:'Libre Baskerville',serif}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.d-card{background:var(--paper);border-radius:7px;box-shadow:var(--sh);padding:16px 18px;border-top:3px solid var(--acc);cursor:pointer;transition:transform 0.15s,box-shadow 0.15s}
+.d-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,39,68,0.18)}
+.d-card.rfa-c{border-top-color:var(--rfa)}.d-card.ind-c{border-top-color:var(--ind)}
+.d-card.pend-c{border-top-color:var(--warn)}.d-card.appr-c{border-top-color:var(--ok)}
+.d-card .di{font-size:26px;margin-bottom:6px}
+.d-card .dl{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:#888;font-weight:600}
+.d-card .dv{font-size:24px;font-weight:700;font-family:'Libre Baskerville',serif;color:var(--ink)}
+.d-card .ds{font-size:11px;color:#aaa;margin-top:2px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.ac{background:var(--paper);border-radius:7px;box-shadow:var(--sh);padding:18px 22px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s;border:2px solid transparent}
+.ac:hover{border-color:currentColor;transform:translateY(-1px)}
+.ac.rfa-ac{color:var(--rfa)}.ac.ind-ac{color:var(--ind)}
+.ac .ai{font-size:32px;flex-shrink:0}
+.ac h3{font-family:'Libre Baskerville',serif;font-size:14px;margin-bottom:2px}
+.ac p{font-size:11.5px;color:#777}
+.recent-box{background:var(--paper);border-radius:7px;box-shadow:var(--sh);overflow:hidden}
+.recent-hdr{padding:11px 16px;background:var(--tint);border-bottom:1px solid var(--lb);display:flex;align-items:center;justify-content:space-between}
+.recent-hdr h3{font-family:'Libre Baskerville',serif;font-size:13px;color:var(--sub)}
+.rec-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--lb);cursor:pointer;transition:background 0.15s}
+.rec-item:last-child{border-bottom:none}
+.rec-item:hover{background:var(--tint)}
+.rec-badge{padding:2px 8px;border-radius:9px;font-size:10px;font-weight:700;text-transform:uppercase;flex-shrink:0}
+.rfa-badge{background:var(--rfa-l);color:var(--rfa)}
+.ind-badge{background:var(--ind-l);color:var(--ind)}
+.status-pill{padding:2px 8px;border-radius:9px;font-size:10px;font-weight:700;flex-shrink:0}
+.pill-pending{background:#fff3e0;color:var(--warn)}
+.pill-approved{background:#e8f5ee;color:var(--ok)}
+.pill-rejected{background:#fde8e6;color:var(--acc)}
+.pill-partial{background:#e8f0fe;color:var(--info)}
+.rec-info{flex:1;min-width:0}
+.rec-no{font-size:12.5px;font-weight:700}
+.rec-proj{font-size:11px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-meta{font-size:10.5px;color:#aaa;text-align:right;flex-shrink:0}
+.empty-box{padding:24px;text-align:center;color:#bbb;font-size:13px}
+
+/* ═══ FORM VIEW ═══ */
+.fv{padding:18px 16px 40px;max-width:820px;margin:0 auto}
+.ftb{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.spacer{flex:1}
+
+/* ═══ DOC CARD ═══ */
+.doc-card{background:var(--paper);border-radius:5px;box-shadow:var(--sh);overflow:hidden;border:1px solid var(--lb)}
+.doc-hdr{background:var(--hbg);color:#fff;text-align:center;padding:12px 16px 10px;border-bottom:3px solid var(--acc)}
+.co-name{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase}
+.co-addr{font-size:11px;color:#b0bfd6;margin-top:2px}
+.doc-meta-bar{background:var(--sub);color:#fff;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 14px}
+.dmb-proj{display:flex;align-items:center;gap:7px;flex:1;min-width:180px}
+.dmb-proj label{font-size:11.5px;font-weight:700;letter-spacing:0.4px;white-space:nowrap}
+.dmb-proj input{flex:1;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:4px 9px;border-radius:3px;font-family:'Source Sans 3',sans-serif;font-size:12px}
+.dmb-proj input::placeholder{color:rgba(255,255,255,0.4)}
+.dmb-pairs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dmb-p{display:flex;align-items:center;gap:5px;font-size:11px;white-space:nowrap}
+.dmb-p label{color:#a0b8cc;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;font-size:10px}
+.dval{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:3px 8px;border-radius:3px;font-weight:700;font-size:12.5px;min-width:90px}
+.dval.hi{color:#ffd580}
+/* RFA No editable */
+.dval-input{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#ffd580;padding:3px 8px;border-radius:3px;font-weight:700;font-size:12.5px;min-width:180px;font-family:'Source Sans 3',sans-serif}
+.dval-input:focus{outline:none;border-color:#ffd580;background:rgba(255,255,255,0.2)}
+.doc-title-bar{text-align:center;padding:7px;background:var(--tint);border-bottom:1px solid var(--lb);font-family:'Libre Baskerville',serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+
+/* ═══ RFA FIELDS ═══ */
+.rfa-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--lb)}
+.rfa-f{padding:6px 12px;border-right:1px solid var(--lb);border-bottom:1px solid var(--lb);display:flex;align-items:flex-start;gap:7px}
+.rfa-f:nth-child(2n){border-right:none}
+.rfa-f label{font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap;min-width:105px;padding-top:6px;flex-shrink:0}
+.ri{flex:1;border:1px solid var(--lb);border-radius:3px;padding:5px 8px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;background:var(--inp);color:var(--ink);transition:border-color 0.15s}
+.ri:focus{border-color:var(--rfa);outline:none;box-shadow:0 0 0 2px rgba(26,107,58,0.1)}
+.ri-ta{resize:vertical;min-height:46px}
+.ri-sel{cursor:pointer}
+.rfa-full{grid-column:1/-1;border-right:none}
+
+/* ═══ APPROVAL STATUS SECTION ═══ */
+.appr-section{padding:10px 14px;border-bottom:1px solid var(--lb)}
+.appr-title{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:0.8px;color:var(--sub);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--lb);display:flex;align-items:center;gap:6px}
+.appr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.appr-card{border:1.5px solid var(--lb);border-radius:5px;overflow:hidden}
+.appr-card-hdr{padding:5px 10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;align-items:center;justify-content:space-between}
+.appr-card-hdr.pending{background:#fff3e0;color:var(--warn);border-bottom:1px solid #f5cba7}
+.appr-card-hdr.approved{background:#e8f5ee;color:var(--ok);border-bottom:1px solid #a8d5b5}
+.appr-card-hdr.rejected{background:#fde8e6;color:var(--acc);border-bottom:1px solid #f5c5bf}
+.appr-card-body{padding:7px 10px;background:var(--inp)}
+.appr-name{font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.appr-role{font-size:10px;color:#888}
+.appr-date-inp{width:100%;border:1px solid var(--lb);border-radius:3px;padding:3px 7px;font-family:'Source Sans 3',sans-serif;font-size:11px;background:var(--inp);color:var(--ink);margin-top:4px}
+.appr-date-inp:focus{border-color:var(--rfa);outline:none}
+.appr-status-sel{width:100%;border:1px solid var(--lb);border-radius:3px;padding:3px 5px;font-family:'Source Sans 3',sans-serif;font-size:11px;background:var(--inp);cursor:pointer;margin-top:2px}
+.appr-status-sel:focus{border-color:var(--rfa);outline:none}
+
+/* ═══ COST TABLE ═══ */
+.cost-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.cost-tbl thead tr{background:var(--sub);color:#fff}
+.cost-tbl th{padding:7px 8px;font-size:10.5px;font-weight:700;border:1px solid rgba(255,255,255,0.2);text-align:center}
+.cost-tbl tbody tr:nth-child(even){background:var(--row-alt)}
+.cost-tbl td{padding:4px 6px;border:1px solid var(--lb);text-align:center;vertical-align:middle}
+.cost-tbl td input{width:100%;border:1px solid transparent;background:transparent;padding:3px 5px;font-family:'Source Sans 3',sans-serif;font-size:12px;color:var(--ink);border-radius:2px;text-align:center}
+.cost-tbl td input:focus{border-color:var(--rfa);background:#f0fbf4;outline:none}
+.cost-tbl td.lc input{text-align:left}
+.cost-total-row{background:#e8f5ee!important}
+.cost-total-row td{color:var(--rfa);font-weight:700;font-size:12.5px}
+
+/* ═══ CIRC TABLE ═══ */
+.circ-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.circ-tbl thead tr{background:var(--sub);color:#fff}
+.circ-tbl th{padding:6px 9px;font-size:10.5px;font-weight:700;border:1px solid rgba(255,255,255,0.2)}
+.circ-tbl tbody tr:nth-child(even){background:var(--row-alt)}
+.circ-tbl td{padding:5px 9px;border:1px solid var(--lb);vertical-align:middle}
+.circ-tbl td input{width:100%;border:1px solid transparent;background:transparent;padding:3px 5px;font-family:'Source Sans 3',sans-serif;font-size:12px;color:var(--ink);border-radius:2px}
+.circ-tbl td input:focus{border-color:var(--rfa);background:var(--inp);outline:none}
+.circ-sec-lbl{background:var(--rfa);color:#fff;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:4px}
+.role-lbl{font-weight:700;font-size:11.5px;color:var(--sub)}
+
+/* ═══ UPLOAD SECTION ═══ */
+.upload-section{padding:10px 14px;border-bottom:1px solid var(--lb);background:#f8f9ff}
+.upload-title{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:0.8px;color:var(--sub);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--lb);display:flex;align-items:center;gap:6px}
+.upload-area{border:2px dashed var(--lb);border-radius:5px;padding:16px;text-align:center;background:var(--inp);cursor:pointer;transition:all 0.2s;margin-bottom:8px}
+.upload-area:hover{border-color:var(--rfa);background:#f0fbf4}
+.upload-area.drag-over{border-color:var(--rfa);background:#e8f5ee}
+.upload-area input[type=file]{display:none}
+.upload-icon{font-size:28px;margin-bottom:6px}
+.upload-hint{font-size:12px;color:#888;margin-top:3px}
+.upload-hint small{font-size:10px;color:#aaa}
+.files-list{display:flex;flex-direction:column;gap:5px}
+.file-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--inp);border:1px solid var(--lb);border-radius:4px}
+.file-icon{font-size:18px;flex-shrink:0}
+.file-name{flex:1;font-size:12px;font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-size{font-size:10.5px;color:#888;flex-shrink:0}
+.file-status{font-size:10px;font-weight:700;flex-shrink:0;padding:2px 7px;border-radius:8px}
+.fs-uploading{background:#fff3e0;color:var(--warn)}
+.fs-done{background:#e8f5ee;color:var(--ok)}
+.fs-error{background:#fde8e6;color:var(--acc)}
+.file-remove{background:none;border:none;color:#ccc;font-size:14px;cursor:pointer;padding:2px 4px;border-radius:3px;flex-shrink:0}
+.file-remove:hover{color:var(--acc);background:#fde8e6}
+.drive-note{font-size:10.5px;color:#888;padding:5px 8px;background:#f0f4ff;border:1px solid #c8d4f0;border-radius:4px;margin-top:6px}
+
+/* ═══ ITEMS TABLE (INDENT) ═══ */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.items-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:780px}
+.items-tbl thead tr{background:var(--sub);color:#fff}
+.items-tbl thead th{padding:7px 6px;text-align:center;font-weight:700;font-size:10.5px;border:1px solid rgba(255,255,255,0.15);vertical-align:middle;line-height:1.3}
+.items-tbl tbody tr:nth-child(even){background:var(--row-alt)}
+.items-tbl tbody tr:hover{background:#eceae0}
+.items-tbl td{padding:4px 5px;vertical-align:middle;border:1px solid var(--lb);text-align:center}
+.items-tbl td input,.items-tbl td textarea{width:100%;border:1px solid transparent;background:transparent;padding:3px 4px;font-family:'Source Sans 3',sans-serif;font-size:12px;color:var(--ink);border-radius:2px;text-align:center}
+.items-tbl td input:focus,.items-tbl td textarea:focus{border-color:var(--sub);background:var(--inp);outline:none}
+.items-tbl td textarea{resize:vertical;min-height:32px;text-align:left}
+.items-tbl td.lc input{text-align:left}
+.del-btn{background:none;border:none;color:var(--acc);font-size:14px;cursor:pointer;padding:2px 4px;border-radius:2px}
+.del-btn:hover{background:#fde8e6}
+.add-row-bar{padding:8px 12px;background:var(--tint);border-top:1px solid var(--lb)}
+.add-row-btn{display:inline-flex;align-items:center;gap:5px;background:var(--sub);color:#fff;border:none;padding:6px 14px;border-radius:3px;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.2s}
+.add-row-btn:hover{background:var(--acc)}
+
+/* ═══ CHECKLIST ═══ */
+.cw-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--lb)}
+.cw-panel{padding:8px 12px;border-right:1px solid var(--lb)}
+.cw-panel:last-child{border-right:none}
+.panel-title{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--sub);margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--lb)}
+.ck-row,.nat-row{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:12px}
+.ck-row .sr,.nat-row .sr{color:#aaa;font-size:10px;width:14px;text-align:center}
+.ck-row input[type=checkbox],.nat-row input[type=radio]{accent-color:var(--sub);cursor:pointer}
+
+/* ═══ SIGNATURES ═══ */
+.sig-sec{border-top:2px solid var(--sub)}
+.sig-scroll{overflow-x:auto}
+.sig-tbl{width:100%;border-collapse:collapse;min-width:600px}
+.sig-tbl td{border:1px solid var(--lb);text-align:center;vertical-align:top;padding:0}
+.sig-lbl{background:var(--sub);color:#fff;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;padding:4px 3px}
+.sig-box{height:46px;background:var(--inp)}
+.sig-inp{width:100%;border:none;background:transparent;padding:3px 5px;font-size:11px;font-family:'Source Sans 3',sans-serif;text-align:center;color:var(--ink);height:46px}
+.sig-inp:focus{outline:none;background:#eef0f8}
+
+/* ═══ SUMMARY VIEW ═══ */
+.sv{padding:18px 16px 40px;max-width:1100px;margin:0 auto}
+.sum-tb{background:var(--paper);border-radius:5px;box-shadow:var(--sh);padding:10px 14px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sum-search{flex:1;min-width:180px;border:1.5px solid var(--lb);border-radius:4px;padding:7px 11px;font-size:12.5px;font-family:'Source Sans 3',sans-serif;background:var(--inp);color:var(--ink)}
+.sum-search:focus{border-color:var(--sub);outline:none}
+.sum-sel{border:1.5px solid var(--lb);border-radius:4px;padding:7px 10px;font-size:12.5px;font-family:'Source Sans 3',sans-serif;background:var(--inp);color:var(--ink);cursor:pointer}
+.stats-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sc{background:var(--paper);border-radius:6px;box-shadow:var(--sh);padding:11px 18px;text-align:center;flex:1;min-width:100px}
+.sc .scv{font-size:22px;font-weight:700;font-family:'Libre Baskerville',serif}
+.sc .scl{font-size:9.5px;text-transform:uppercase;letter-spacing:0.7px;color:#888;margin-top:2px}
+.sc.rfa-sc .scv{color:var(--rfa)}.sc.ind-sc .scv{color:var(--ind)}
+.sc.pend-sc .scv{color:var(--warn)}.sc.appr-sc .scv{color:var(--ok)}
+.type-btns{display:flex;gap:5px}
+.tb{padding:5px 13px;border-radius:4px;border:1.5px solid var(--lb);font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;cursor:pointer;background:var(--paper);color:#666;transition:all 0.15s}
+.tb.active.ta-all{background:var(--hbg);color:#fff;border-color:var(--hbg)}
+.tb.active.ta-rfa{background:var(--rfa);color:#fff;border-color:var(--rfa)}
+.tb.active.ta-ind{background:var(--ind);color:#fff;border-color:var(--ind)}
+/* Status filter */
+.status-filter-btns{display:flex;gap:4px}
+.sfb{padding:4px 11px;border-radius:12px;border:1.5px solid var(--lb);font-size:11px;font-weight:700;cursor:pointer;background:var(--paper);color:#666;transition:all 0.15s}
+.sfb.active.sf-all{background:var(--sub);color:#fff;border-color:var(--sub)}
+.sfb.active.sf-pend{background:var(--warn);color:#fff;border-color:var(--warn)}
+.sfb.active.sf-appr{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sfb.active.sf-rej{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+/* Summary blocks */
+.sum-block{background:var(--paper);border-radius:5px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+.sbh{padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;cursor:pointer;user-select:none}
+.sbh:hover{filter:brightness(1.07)}
+.sbh.rfa-hdr{background:linear-gradient(90deg,#1a6b3a,#2d8f57)}
+.sbh.ind-hdr{background:linear-gradient(90deg,#1a2744,#2c3e6b)}
+.sbh-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sbh-no{font-family:'Libre Baskerville',serif;font-size:13px;font-weight:700;color:#fff}
+.sbh-badge{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);color:#fff;border-radius:9px;padding:1px 8px;font-size:10px;font-weight:700}
+.sbh-meta{font-size:11px;color:rgba(255,255,255,0.65);display:flex;gap:10px;flex-wrap:wrap}
+.sbh-r{display:flex;gap:5px;align-items:center}
+.sbh-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:3px 10px;border-radius:3px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif}
+.sbh-btn:hover{background:rgba(255,255,255,0.28)}
+.sbh-arr{color:rgba(255,255,255,0.65);font-size:15px}
+.sbb{display:block}
+.sbb.collapsed{display:none}
+.sum-inner{padding:10px 12px 4px}
+.sum-dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px;margin-bottom:8px}
+.sdi{background:var(--tint);border-radius:3px;padding:6px 9px}
+.sdi label{font-size:9.5px;text-transform:uppercase;letter-spacing:0.6px;color:#888;display:block;margin-bottom:2px}
+.sdi span{font-size:12.5px;font-weight:600;color:var(--ink)}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:8px}
+.sum-tbl thead tr{background:var(--tint)}
+.sum-tbl th{padding:5px 7px;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.4px;border-bottom:2px solid var(--lb);text-align:center;color:var(--sub)}
+.sum-tbl tbody tr:nth-child(even){background:#faf9f5}
+.sum-tbl td{padding:4px 7px;border-bottom:1px solid var(--lb);text-align:center;vertical-align:middle}
+.sum-tbl td.left{text-align:left}
+.amt-v{font-weight:700;color:var(--rfa)}
+.qty-v{display:inline-block;background:#e8f5e9;color:#2e7d32;border-radius:2px;padding:1px 5px;font-weight:700}
+
+/* Approval mini-grid in summary */
+.appr-mini{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.am-chip{display:flex;flex-direction:column;align-items:center;border:1px solid var(--lb);border-radius:4px;padding:5px 9px;min-width:95px;background:var(--inp)}
+.am-chip.amc-pending{border-color:#f5cba7;background:#fff9f3}
+.am-chip.amc-approved{border-color:#a8d5b5;background:#f0fbf4}
+.am-chip.amc-rejected{border-color:#f5c5bf;background:#fff5f5}
+.am-role{font-size:9.5px;color:#888;text-transform:uppercase;letter-spacing:0.4px}
+.am-name{font-size:11px;font-weight:700;color:var(--ink);margin:2px 0}
+.am-status{font-size:10px;font-weight:700}
+.am-status.pending{color:var(--warn)}
+.am-status.approved{color:var(--ok)}
+.am-status.rejected{color:var(--acc)}
+.am-date{font-size:10px;color:#aaa}
+
+/* Update approval modal */
+.appr-update-modal .modal-body{padding:16px 20px}
+.appr-update-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.au-item{border:1px solid var(--lb);border-radius:4px;padding:9px 11px;background:var(--inp)}
+.au-role{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:#888;margin-bottom:3px}
+.au-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.au-sel{width:100%;border:1.5px solid var(--lb);border-radius:3px;padding:5px 7px;font-family:'Source Sans 3',sans-serif;font-size:12px;background:var(--inp);cursor:pointer;margin-bottom:5px}
+.au-sel:focus{border-color:var(--rfa);outline:none}
+.au-date{width:100%;border:1.5px solid var(--lb);border-radius:3px;padding:5px 7px;font-family:'Source Sans 3',sans-serif;font-size:12px;background:var(--inp)}
+.au-date:focus{border-color:var(--rfa);outline:none}
+
+.sfoot{padding:7px 12px 8px;background:#faf9f5;border-top:1px solid var(--lb);display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#666}
+.sfoot strong{color:var(--sub)}
+.no-data{text-align:center;padding:32px 20px;color:#bbb}
+.no-data .ndi{font-size:38px;margin-bottom:7px}
+
+/* ═══ CONFIG MODAL ═══ */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(10,15,30,0.65);z-index:500;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--paper);border-radius:7px;box-shadow:0 16px 60px rgba(0,0,0,0.35);width:90%;max-width:540px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column;margin:auto}
+.modal-hdr{background:var(--hbg);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-hdr h2{font-family:'Libre Baskerville',serif;font-size:14px}
+.mc-btn{background:rgba(255,255,255,0.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.mc-btn:hover{background:var(--acc)}
+.modal-body{padding:16px 20px;overflow-y:auto}
+.modal-body p{font-size:11.5px;color:#666;margin-bottom:12px;line-height:1.6}
+.mf{margin-bottom:11px}
+.mf label{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.5px}
+.mf input,.mf select{width:100%;border:1.5px solid var(--lb);border-radius:3px;padding:7px 10px;font-size:12.5px;font-family:'Source Sans 3',sans-serif;background:var(--inp);color:var(--ink)}
+.mf input:focus,.mf select:focus{border-color:var(--sub);outline:none}
+.mf textarea{width:100%;border:1.5px solid var(--lb);border-radius:3px;padding:7px 10px;font-size:10px;font-family:monospace;background:#f8f8ff;color:var(--ink);height:100px;resize:none}
+.modal-foot{padding:10px 20px;background:var(--tint);border-top:1px solid var(--lb);display:flex;gap:7px;justify-content:flex-end;flex-shrink:0}
+.m-btn{padding:7px 18px;border-radius:3px;border:none;font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer}
+.m-btn.mp{background:var(--sub);color:#fff}.m-btn.mp:hover{background:var(--acc)}
+.m-btn.ms{background:var(--tint);color:var(--ink);border:1px solid var(--lb)}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:18px;right:18px;background:var(--ok);color:#fff;padding:10px 18px;border-radius:5px;font-size:13px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);transform:translateY(60px);opacity:0;transition:transform 0.3s,opacity 0.3s;z-index:999;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.err{background:var(--acc)}
+
+/* ═══ PRINT ═══ */
+@media print{
+  .app-bar,.ftb,.add-row-bar,.del-btn,.modal-bg,.toast,.sum-tb,.stats-row,
+  .sbh-btn,.sbh-arr,.upload-section,.appr-section,.file-remove{display:none!important}
+  body{background:#fff;font-size:11px}
+  .fv,.sv{padding:0;max-width:100%}
+  .doc-card{box-shadow:none;border:none;border-radius:0}
+  .ri,.cost-tbl td input,.circ-tbl td input,.sig-inp{border:none!important;background:transparent!important;box-shadow:none!important}
+  .dmb-proj input,.dval,.dval-input{background:transparent!important;border:none!important;color:#fff!important}
+
+  /* RFA → A4 Portrait */
+  body.printing-rfa .view:not(#view-rfa){display:none!important}
+  body.printing-rfa .co-name{font-size:14px!important}
+  body.printing-rfa .co-addr{font-size:10px!important}
+  body.printing-rfa .doc-title-bar{font-size:12px!important;padding:5px!important}
+  body.printing-rfa .doc-meta-bar{padding:5px 12px!important}
+  body.printing-rfa .dval-input{font-size:11px!important}
+  body.printing-rfa .rfa-f{padding:4px 10px!important}
+  body.printing-rfa .rfa-f label{font-size:10px!important;min-width:95px!important}
+  body.printing-rfa .ri{font-size:11px!important;padding:3px 6px!important}
+  body.printing-rfa .cost-tbl th,.cost-tbl td{padding:4px 6px!important;font-size:10.5px!important}
+  body.printing-rfa .circ-tbl th,.circ-tbl td{padding:4px 7px!important;font-size:10.5px!important}
+  body.printing-rfa .doc-hdr{padding:8px 12px!important}
+
+  /* Indent → A4 Landscape */
+  body.printing-indent .view:not(#view-indent){display:none!important}
+  body.printing-indent .items-tbl{min-width:unset!important;width:100%!important}
+  body.printing-indent .tbl-wrap{overflow:visible!important}
+  body.printing-indent .co-name{font-size:13px!important}
+  body.printing-indent .items-tbl th{font-size:9px!important;padding:5px 4px!important}
+  body.printing-indent .items-tbl td{font-size:10px!important;padding:4px!important}
+  body.printing-indent .sig-lbl{font-size:8.5px!important;padding:3px!important}
+  body.printing-indent .sig-inp{font-size:10px!important;height:38px!important}
+  body.printing-indent .sig-box{height:38px!important}
+  body.printing-indent .cw-grid{display:grid!important;grid-template-columns:1fr 1fr!important}
+  body.printing-indent .doc-meta-bar{padding:5px 12px!important}
+}
+
+/* @page rules — separate for each print type */
+body.printing-rfa { }
+@media print{
+  body.printing-rfa    @page { size:A4 portrait;  margin:11mm }
+  body.printing-indent @page { size:A4 landscape; margin:10mm }
+}
+/* Fallback default page */
+@media print{ @page{ size:A4 portrait; margin:11mm } }
+
+@media(max-width:768px){
+  .action-grid,.cw-grid{grid-template-columns:1fr}
+  .rfa-grid{grid-template-columns:1fr}
+  .rfa-f:nth-child(2n){border-right:1px solid var(--lb)}
+  .rfa-f{border-right:none}
+  .brand h1 span{display:none}
+  .mtab{padding:6px 9px;font-size:11.5px}
+  .appr-grid{grid-template-columns:1fr 1fr}
+  .appr-update-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ APP BAR ══ -->
+<div class="app-bar">
+  <div class="brand">
+    <div class="logo">DR</div>
+    <h1>DRAIPL Field System<span>Agrawal Infracon Pvt. Ltd.</span></h1>
+  </div>
+  <div class="bar-mid">
+    <button class="mtab active" data-view="home" onclick="showView('home',this)">🏠 Home</button>
+    <button class="mtab rfa-tab" data-view="rfa" onclick="showView('rfa',this)">📋 RFA</button>
+    <button class="mtab ind-tab" data-view="indent" onclick="showView('indent',this)">📦 Indent</button>
+    <button class="mtab" data-view="summary" onclick="showView('summary',this)">📊 Summary</button>
+  </div>
+  <div class="bar-right">
+    <button class="icon-btn" onclick="openConfig()" title="Settings">⚙</button>
+  </div>
+</div>
+
+<!-- ══ HOME VIEW ══ -->
+<div class="view active" id="view-home">
+  <div class="home-wrap">
+    <div class="home-hero">
+      <div class="hero-date" id="heroDate"><strong></strong></div>
+      <h2>Field Management System</h2>
+      <p>MP-NWSS Project Dhar | RFA & Purchase Indent Management</p>
+    </div>
+    <div class="dash-grid">
+      <div class="d-card rfa-c" onclick="showView('rfa',document.querySelector('.rfa-tab'))">
+        <div class="di">📋</div><div class="dl">Total RFAs</div>
+        <div class="dv" id="dc-rfa">0</div><div class="ds">Requests for Approval</div>
+      </div>
+      <div class="d-card pend-c" onclick="showView('summary',document.querySelector('[data-view=summary]'));setSummaryType('rfa')">
+        <div class="di">⏳</div><div class="dl">Pending RFAs</div>
+        <div class="dv" id="dc-pending">0</div><div class="ds">Awaiting approval</div>
+      </div>
+      <div class="d-card appr-c" onclick="showView('summary',document.querySelector('[data-view=summary]'));setSummaryType('rfa')">
+        <div class="di">✅</div><div class="dl">Approved RFAs</div>
+        <div class="dv" id="dc-approved">0</div><div class="ds">Fully approved</div>
+      </div>
+      <div class="d-card ind-c" onclick="showView('indent',document.querySelector('.ind-tab'))">
+        <div class="di">📦</div><div class="dl">Total Indents</div>
+        <div class="dv" id="dc-indent">0</div><div class="ds">Purchase Indents</div>
+      </div>
+      <div class="d-card" style="border-top-color:#8e44ad" onclick="openConfig()">
+        <div class="di">🔗</div><div class="dl">Google Sheets</div>
+        <div class="dv" id="dc-sheets" style="font-size:14px;margin-top:4px">Not Set</div>
+        <div class="ds">Click to configure</div>
+      </div>
+    </div>
+    <div class="action-grid">
+      <div class="ac rfa-ac" onclick="newRFA();showView('rfa',document.querySelector('.rfa-tab'))">
+        <div class="ai">📋</div>
+        <div><h3>New RFA</h3><p>Create Request for Approval for services</p></div>
+      </div>
+      <div class="ac ind-ac" onclick="newIndent();showView('indent',document.querySelector('.ind-tab'))">
+        <div class="ai">📦</div>
+        <div><h3>New Purchase Indent</h3><p>Create material purchase indent</p></div>
+      </div>
+    </div>
+    <div class="recent-box">
+      <div class="recent-hdr">
+        <h3>📌 Recent Documents</h3>
+        <button class="btn btn-ghost btn-sm" onclick="showView('summary',document.querySelector('[data-view=summary]'))">View All →</button>
+      </div>
+      <div id="recentList"><div class="empty-box">Koi document save nahi hua abhi.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RFA VIEW ══ -->
+<div class="view" id="view-rfa">
+  <div class="fv">
+    <div class="ftb">
+      <button class="btn btn-ghost" onclick="newRFA()">+ New RFA</button>
+      <button class="btn btn-success" onclick="saveRFA()">💾 Save to Sheets</button>
+      <button class="btn btn-primary" onclick="printRFA()">🖨 Print (A4)</button>
+      <div class="spacer"></div>
+      <button class="btn btn-purple btn-sm" onclick="showView('summary',document.querySelector('[data-view=summary]'));setSummaryType('rfa')">📊 RFA Summary</button>
+    </div>
+    <div class="doc-card" id="rfaDocCard">
+      <!-- Header -->
+      <div class="doc-hdr">
+        <div class="co-name">Dineshchandra R. Agrawal Infracon Pvt. Limited</div>
+        <div class="co-addr">401, The Grand Mall, S.M. Road Ambawadi, Ahmedabad Gujarat – 380015</div>
+      </div>
+      <!-- Meta bar -->
+      <div class="doc-meta-bar">
+        <div class="dmb-proj">
+          <label>PROJECT:</label>
+          <input type="text" id="rfaProject" placeholder="Project Name..." value="Dhar Water Project-MP">
+        </div>
+        <div class="dmb-pairs">
+          <div class="dmb-p">
+            <label>RFA Ref.</label>
+            <input type="text" class="dval-input" id="rfaRefInput" placeholder="DRAIPL/NWS/RFA/2026/001" title="RFA No. manually enter karein">
+          </div>
+          <div class="dmb-p"><label>Date</label><div class="dval" id="rfaDate"></div></div>
+        </div>
+      </div>
+      <div class="doc-title-bar">Request for Approval (RFA)</div>
+
+      <!-- Info grid -->
+      <div class="rfa-grid">
+        <div class="rfa-f"><label>Project</label><input type="text" class="ri" id="rfaProjectFull" value="Dhar Water Project-MP"></div>
+        <div class="rfa-f"><label>Project Division</label><input type="text" class="ri" id="rfaDivision" value="Water"></div>
+        <div class="rfa-f"><label>Project Location</label><input type="text" class="ri" id="rfaLocation" value="Madhya Pradesh"></div>
+        <div class="rfa-f"><label>Agency / Owner</label><input type="text" class="ri" id="rfaAgency" placeholder="Agency name..."></div>
+        <div class="rfa-f"><label>Level of Urgency</label>
+          <select class="ri ri-sel" id="rfaUrgency">
+            <option>High</option><option>Medium</option><option>Low</option><option>Normal</option>
+          </select>
+        </div>
+        <div class="rfa-f"><label>Attachments</label><input type="text" class="ri" id="rfaAttachments" value="Attached"></div>
+        <div class="rfa-f rfa-full"><label>1. Service Description</label><textarea class="ri ri-ta" id="rfaServiceDesc" placeholder="Describe the service / work approval required..."></textarea></div>
+        <div class="rfa-f rfa-full"><label>2. Justification</label><textarea class="ri ri-ta" id="rfaJustification" placeholder="Justification..."></textarea></div>
+        <div class="rfa-f rfa-full"><label>5. Budgeted Provision</label><input type="text" class="ri" id="rfaBudget" placeholder="Budget details..."></div>
+        <div class="rfa-f rfa-full"><label>6. Enclosure</label><input type="text" class="ri" id="rfaEnclosure" value="File Note, Detailed Quantity Calculation Sheet & Email Correspondence"></div>
+      </div>
+
+      <!-- Estimated Cost -->
+      <div style="padding:8px 12px 0;border-bottom:1px solid var(--lb)">
+        <div class="panel-title" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--sub);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--lb)">3. Estimated Cost</div>
+        <div class="tbl-wrap">
+          <table class="cost-tbl">
+            <thead><tr><th style="width:38px">SN</th><th>Description of Item</th><th style="width:130px">Proposed Amount (Rs.)</th><th style="width:30px"></th></tr></thead>
+            <tbody id="costBody"></tbody>
+            <tfoot><tr class="cost-total-row"><td colspan="2" style="text-align:right;padding-right:10px;font-size:11px">TOTAL PROPOSED AMOUNT</td><td id="costTotal">0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="add-row-bar"><button class="add-row-btn" onclick="addCostRow()">+ Add Cost Item</button></div>
+      </div>
+
+      <!-- Proposed amount -->
+      <div class="rfa-grid" style="border-top:1px solid var(--lb)">
+        <div class="rfa-f rfa-full"><label>4. Proposed Amount</label><input type="text" class="ri" id="rfaProposedAmt" placeholder="Rs. ..."></div>
+      </div>
+
+      <!-- Circulation -->
+      <div style="padding:8px 12px 0">
+        <div class="panel-title" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--sub);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--lb)">Circulation for Approval</div>
+        <div class="tbl-wrap">
+          <table class="circ-tbl">
+            <thead><tr><th style="width:170px">Role</th><th>Name</th><th style="width:120px">Signature</th></tr></thead>
+            <tbody>
+              <tr><td class="role-lbl">Initiator</td><td><input id="circ_initiator" value="Chandra Mohan Dhakad"></td><td></td></tr>
+              <tr><td class="role-lbl">Planning Department</td><td><input id="circ_planning" value="Chandra Mohan Dhakad"></td><td></td></tr>
+              <tr><td class="role-lbl">Project Manager</td><td><input id="circ_pm" value="Mahendra Wane"></td><td></td></tr>
+              <tr><td class="role-lbl">Project Coordinator</td><td><input id="circ_pc" value="Yogesh Kumar Goel"></td><td></td></tr>
+              <tr><td class="role-lbl">Vice President</td><td><input id="circ_vp" value="A. Ramesh"></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:5px;margin-bottom:8px">
+          <div class="circ-sec-lbl">APPROVED BY</div>
+          <table class="circ-tbl">
+            <tbody>
+              <tr><td class="role-lbl" style="width:170px">President</td><td><input id="circ_president" value="Sista Prasad"></td><td style="width:120px"></td></tr>
+              <tr><td class="role-lbl">Director</td><td><input id="circ_director" value="Hardik Agrawal"></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ✅ APPROVAL STATUS TRACKER -->
+      <div class="appr-section">
+        <div class="appr-title">🔖 Approval Status Tracker <span style="font-size:9.5px;color:#aaa;font-weight:400;text-transform:none;letter-spacing:0">(Kaun approve hua, kab hua)</span></div>
+        <div class="appr-grid" id="apprGrid">
+          <!-- Generated by JS -->
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div style="font-size:11px;color:#666">Overall Status:</div>
+          <select id="rfaOverallStatus" class="ri ri-sel" style="max-width:160px;padding:4px 8px;font-size:12px">
+            <option value="pending">⏳ Pending</option>
+            <option value="partial">📝 Partially Approved</option>
+            <option value="approved">✅ Approved</option>
+            <option value="rejected">❌ Rejected</option>
+          </select>
+          <input type="date" id="rfaFinalApprDate" class="ri" style="max-width:160px;padding:4px 8px;font-size:12px" title="Final approval date">
+          <span style="font-size:11px;color:#888">Final Approval Date</span>
+        </div>
+      </div>
+
+      <!-- 📎 DOCUMENT UPLOAD -->
+      <div class="upload-section">
+        <div class="upload-title">📎 Document Upload <span style="font-size:9.5px;color:#aaa;font-weight:400;text-transform:none;letter-spacing:0">(RFA ke saath Google Drive mein save hoga)</span></div>
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+          <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.xlsx,.xls" onchange="handleFiles(this.files)">
+          <div class="upload-icon">📂</div>
+          <div style="font-size:13px;font-weight:600;color:#555">Click karein ya file yahan drag karein</div>
+          <div class="upload-hint">PDF, Word, Excel, Images supported<br><small>Files RFA No. ke saath Google Drive mein upload honge (Drive API key required)</small></div>
+        </div>
+        <div class="files-list" id="filesList"></div>
+        <div class="drive-note">⚠️ Google Drive upload ke liye Apps Script mein Drive API enable karein. File names: <strong>[RFA_Ref]_filename.ext</strong> format mein save honge.</div>
+      </div>
+
+    </div><!-- /doc-card -->
+  </div>
+</div>
+
+<!-- ══ INDENT VIEW ══ -->
+<div class="view" id="view-indent">
+  <div class="fv" style="max-width:1100px">
+    <div class="ftb">
+      <button class="btn btn-ghost" onclick="newIndent()">+ New Indent</button>
+      <button class="btn btn-success" onclick="saveIndent()">💾 Save to Sheets</button>
+      <button class="btn btn-primary" onclick="printIndent()">🖨 Print</button>
+      <div class="spacer"></div>
+      <button class="btn btn-purple btn-sm" onclick="showView('summary',document.querySelector('[data-view=summary]'));setSummaryType('indent')">📊 Indent Summary</button>
+    </div>
+    <div class="doc-card">
+      <div class="doc-hdr">
+        <div class="co-name">Dineshchandra R. Agrawal Infracon Pvt. Limited</div>
+        <div class="co-addr">401, The Grand Mall, S.M. Road Ambawadi, Ahmedabad Gujarat – 380015</div>
+      </div>
+      <div class="doc-meta-bar">
+        <div class="dmb-proj"><label>PROJECT:</label><input type="text" id="indentProject" value="MP-NWSS PROJECT DHAR MP"></div>
+        <div class="dmb-pairs">
+          <div class="dmb-p"><label>Sr. No.</label><input type="text" class="dval-input" id="indentNoInput" placeholder="NWS-0001"></div>
+          <div class="dmb-p"><label>Date</label><div class="dval" id="indentDate"></div></div>
+        </div>
+      </div>
+      <div class="doc-title-bar">Purchase Indent</div>
+      <div class="cw-grid">
+        <div class="cw-panel">
+          <div class="panel-title">Checklist before creation of PR</div>
+          <div class="ck-row"><span class="sr">I</span><input type="checkbox" id="c1"><label for="c1">Full Scope Estimation</label></div>
+          <div class="ck-row"><span class="sr">II</span><input type="checkbox" id="c2"><label for="c2">Consumption Period Estimation</label></div>
+          <div class="ck-row"><span class="sr">III</span><input type="checkbox" id="c3"><label for="c3">Net Requirement Estimation</label></div>
+          <div class="ck-row"><span class="sr">IV</span><input type="checkbox" id="c4"><label for="c4">Relevant Drawing / Specification</label></div>
+          <div class="ck-row"><span class="sr">V</span><input type="checkbox" id="c5"><label for="c5">Global STO Check</label></div>
+        </div>
+        <div class="cw-panel">
+          <div class="panel-title">Work Nature Details</div>
+          <div class="nat-row"><span class="sr">I</span><input type="radio" name="wn" id="wn1" value="Charted"><label for="wn1">Charted</label></div>
+          <div class="nat-row"><span class="sr">II</span><input type="radio" name="wn" id="wn2" value="Non-Charted"><label for="wn2">Non-Charted</label></div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="items-tbl">
+          <thead><tr>
+            <th style="width:30px">S.No</th><th style="width:72px">Mat. Code</th>
+            <th style="min-width:140px">Description of Material</th>
+            <th style="min-width:100px">Specification</th>
+            <th style="width:46px">UoM</th>
+            <th style="width:75px">Proj. Required Qty.</th>
+            <th style="width:75px">Received till date</th>
+            <th style="width:75px">Balance Req.</th>
+            <th style="width:75px">Net Req.</th>
+            <th style="min-width:140px">Reason/Purpose/Justification</th>
+            <th style="width:28px"></th>
+          </tr></thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+      <div class="add-row-bar"><button class="add-row-btn" onclick="addItemRow()">+ Add Item Row</button></div>
+      <div class="sig-sec">
+        <div class="sig-scroll">
+          <table class="sig-tbl">
+            <tr>
+              <td><div class="sig-lbl">Indent By</div><div class="sig-box"><input class="sig-inp" id="sig0" placeholder="Name..."></div></td>
+              <td><div class="sig-lbl">Planning Dept</div><div class="sig-box"><input class="sig-inp" id="sig1" placeholder="Name..."></div></td>
+              <td><div class="sig-lbl">Stores Dept</div><div class="sig-box"><input class="sig-inp" id="sig2" placeholder="Name..."></div></td>
+              <td><div class="sig-lbl">Project Manager</div><div class="sig-box"><input class="sig-inp" id="sig3" placeholder="Name..."></div></td>
+              <td><div class="sig-lbl">Project Co-Ord.</div><div class="sig-box"><input class="sig-inp" id="sig4" placeholder="Name..."></div></td>
+              <td><div class="sig-lbl">Vice President</div><div class="sig-box"><input class="sig-inp" id="sig5" placeholder="Name..."></div></td>
+              <td><div class="sig-lbl">President (Ops)</div><div class="sig-box"><input class="sig-inp" id="sig6" placeholder="Name..."></div></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUMMARY VIEW ══ -->
+<div class="view" id="view-summary">
+  <div class="sv">
+    <div class="sum-tb">
+      <div class="type-btns">
+        <button class="tb ta-all active" onclick="setSummaryType('all',this)">All</button>
+        <button class="tb ta-rfa" onclick="setSummaryType('rfa',this)">📋 RFA</button>
+        <button class="tb ta-ind" onclick="setSummaryType('indent',this)">📦 Indent</button>
+      </div>
+      <div class="status-filter-btns" id="statusFilterBtns">
+        <button class="sfb sf-all active" onclick="setStatusFilter('all',this)">All Status</button>
+        <button class="sfb sf-pend" onclick="setStatusFilter('pending',this)">⏳ Pending</button>
+        <button class="sfb sf-appr" onclick="setStatusFilter('approved',this)">✅ Approved</button>
+        <button class="sfb sf-rej" onclick="setStatusFilter('rejected',this)">❌ Rejected</button>
+      </div>
+      <input type="text" class="sum-search" id="sumSearch" placeholder="🔍 Search RFA No., Project, Description..." oninput="filterSummary()">
+      <select class="sum-sel" id="sumProjectFilter" onchange="filterSummary()"><option value="">All Projects</option></select>
+      <select class="sum-sel" id="sumMonthFilter" onchange="filterSummary()"><option value="">All Months</option></select>
+      <button class="btn btn-ghost btn-sm" onclick="loadAllSummary()">🔄 Refresh</button>
+      <button class="btn btn-primary btn-sm" onclick="printSummaryPage()">🖨 Print</button>
+    </div>
+    <div class="stats-row">
+      <div class="sc"><div class="scv" id="ss-all">0</div><div class="scl">Total Docs</div></div>
+      <div class="sc rfa-sc"><div class="scv" id="ss-rfa">0</div><div class="scl">RFAs</div></div>
+      <div class="sc pend-sc"><div class="scv" id="ss-pend">0</div><div class="scl">Pending</div></div>
+      <div class="sc appr-sc"><div class="scv" id="ss-appr">0</div><div class="scl">Approved</div></div>
+      <div class="sc ind-sc"><div class="scv" id="ss-ind">0</div><div class="scl">Indents</div></div>
+      <div class="sc" style="border-top:3px solid var(--warn)"><div class="scv" id="ss-amt" style="color:var(--warn);font-size:15px">₹0</div><div class="scl">Total RFA Amt</div></div>
+    </div>
+    <div id="summaryContent"><div class="no-data"><div class="ndi">📊</div><div>Refresh karein ya documents save karein.</div></div></div>
+  </div>
+</div>
+
+<!-- ══ CONFIG MODAL ══ -->
+<div class="modal-bg" id="configModal">
+  <div class="modal-box">
+    <div class="modal-hdr"><h2>⚙ Google Sheets & Drive Configuration</h2><button class="mc-btn" onclick="closeConfig()">✕</button></div>
+    <div class="modal-body">
+      <p>Apps Script Web App deploy karein aur URL yahan paste karein. Drive folder ID se files upload honge.</p>
+
+      <div style="background:#e8f5ee;border:1px solid #a8d5b5;border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:11.5px;color:#1a5c2a">
+        <strong>📋 Drive Upload Setup Steps:</strong><br>
+        1. Apps Script editor mein neeche diya code paste karein<br>
+        2. <strong>Services (+) → Drive API → Add</strong> karein<br>
+        3. Deploy → New Deployment → Web App → <strong>Execute as: Me, Access: Anyone</strong><br>
+        4. URL copy karein aur yahan paste karein<br>
+        5. Drive mein ek folder banayein → open karein → URL se Folder ID copy karein
+      </div>
+
+      <div class="mf"><label>Apps Script Web App URL</label>
+        <div style="display:flex;gap:6px">
+          <input type="url" id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1">
+          <button class="m-btn mp" onclick="testConnection()" style="white-space:nowrap;font-size:11px;padding:7px 12px">🔌 Test</button>
+        </div>
+        <div id="testResult" style="font-size:11px;margin-top:4px;padding:4px 8px;border-radius:3px;display:none"></div>
+      </div>
+      <div class="mf"><label>Google Drive Folder ID <span style="font-weight:400;color:#888">(URL mein /folders/ ke baad wala)</span></label>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="cfgDriveFolder" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2..." style="flex:1">
+          <button class="m-btn ms" onclick="testDriveUpload()" style="white-space:nowrap;font-size:11px;padding:7px 10px">📁 Test Upload</button>
+        </div>
+        <div id="driveTestResult" style="font-size:11px;margin-top:4px;padding:4px 8px;border-radius:3px;display:none"></div>
+      </div>
+      <div class="mf"><label>RFA Reference Prefix</label><input type="text" id="cfgRfaPrefix" placeholder="DRAIPL/NWS/RFA/2026"></div>
+      <div class="mf"><label>Indent Prefix</label><input type="text" id="cfgIndentPrefix" placeholder="NWS"></div>
+      <div class="mf"><label>Apps Script Code — <span style="font-weight:400;color:#888">Pura select karein (Ctrl+A) aur copy karein</span></label><textarea readonly id="scriptCode" onclick="this.select()"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="m-btn ms" onclick="closeConfig()">Cancel</button>
+      <button class="m-btn mp" onclick="saveConfig()">Save Configuration</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APPROVAL UPDATE MODAL ══ -->
+<div class="modal-bg" id="apprModal">
+  <div class="modal-box appr-update-modal">
+    <div class="modal-hdr"><h2>🔖 Update Approval Status</h2><button class="mc-btn" onclick="closeApprModal()">✕</button></div>
+    <div class="modal-body">
+      <p id="apprModalRefNo" style="font-weight:700;font-size:13px;color:var(--sub);margin-bottom:8px"></p>
+      <div class="appr-update-grid" id="apprUpdateGrid"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:150px">
+          <label style="font-size:11px;font-weight:700;color:var(--sub);display:block;margin-bottom:3px">Overall Status</label>
+          <select id="auOverallStatus" class="au-sel">
+            <option value="pending">⏳ Pending</option>
+            <option value="partial">📝 Partial</option>
+            <option value="approved">✅ Approved</option>
+            <option value="rejected">❌ Rejected</option>
+          </select>
+        </div>
+        <div style="flex:1;min-width:150px">
+          <label style="font-size:11px;font-weight:700;color:var(--sub);display:block;margin-bottom:3px">Final Approval Date</label>
+          <input type="date" id="auFinalDate" class="au-date">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="m-btn ms" onclick="closeApprModal()">Cancel</button>
+      <button class="m-btn mp" onclick="saveApprovalUpdate()">Save Approval Status</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  APPS SCRIPT CODE
+// ══════════════════════════════════════════════════
+const SCRIPT_CODE = `
+// ════════════════════════════════════════════
+//  DRAIPL Field Management System - Apps Script
+//  Paste this FULL code in Apps Script editor
+//  Deploy as Web App → Anyone → Execute as Me
+// ════════════════════════════════════════════
+
+function doPost(e) {
+  try {
+    var raw = e.postData.contents;
+    var data = JSON.parse(raw);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var savedAt = new Date().toLocaleString('en-IN');
+
+    // ── 1. FILE UPLOAD TO GOOGLE DRIVE ──
+    if (data.type === 'upload') {
+      try {
+        var folderId = data.folderId || '';
+        var folder = folderId
+          ? DriveApp.getFolderById(folderId)
+          : DriveApp.getRootFolder();
+
+        // Decode base64 file data
+        var decoded = Utilities.base64Decode(data.fileData);
+        var blob = Utilities.newBlob(decoded, data.mimeType || 'application/octet-stream', data.fileName);
+        var file = folder.createFile(blob);
+
+        // Make file accessible (view link)
+        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+        return ContentService
+          .createTextOutput(JSON.stringify({
+            success: true,
+            fileId: file.getId(),
+            fileUrl: 'https://drive.google.com/file/d/' + file.getId() + '/view',
+            fileName: data.fileName
+          }))
+          .setMimeType(ContentService.MimeType.JSON);
+      } catch(uploadErr) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ success: false, error: 'Upload Error: ' + uploadErr.message }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    // ── 2. APPROVAL STATUS UPDATE ──
+    if (data.type === 'approval_update') {
+      var rfaSheet = ss.getSheetByName('RFA');
+      if (!rfaSheet) return ok();
+      var lastRow = rfaSheet.getLastRow();
+      for (var i = 2; i <= lastRow; i++) {
+        if (String(rfaSheet.getRange(i, 1).getValue()) === String(data.refNo)) {
+          rfaSheet.getRange(i, 22).setValue(data.overallStatus || 'pending');
+          rfaSheet.getRange(i, 23).setValue(data.finalApprDate || '');
+          rfaSheet.getRange(i, 24).setValue(JSON.stringify(data.approvals || []));
+          rfaSheet.getRange(i, 25).setValue(savedAt);
+          break;
+        }
+      }
+      return ok();
+    }
+
+    // ── 3. SAVE RFA ──
+    if (data.type === 'rfa') {
+      var sh = ss.getSheetByName('RFA');
+      if (!sh) {
+        sh = ss.insertSheet('RFA');
+        var h = ['Ref No','Date','Project','Division','Location','Agency','Urgency',
+          'Service Desc','Justification','Budget','Enclosure','Proposed Amount',
+          'Cost Items','Initiator','Planning','PM','PC','VP','President','Director',
+          'Overall Status','Final Appr Date','Approvals JSON','Last Updated','Saved At'];
+        sh.getRange(1, 1, 1, h.length).setValues([h])
+          .setBackground('#1a2744').setFontColor('#fff').setFontWeight('bold');
+      }
+      sh.appendRow([
+        data.refNo, data.date, data.project, data.division, data.location,
+        data.agency, data.urgency, data.serviceDesc, data.justification,
+        data.budget, data.enclosure, data.proposedAmt,
+        JSON.stringify(data.costItems || []),
+        data.circ.initiator, data.circ.planning, data.circ.pm,
+        data.circ.pc, data.circ.vp, data.circ.president, data.circ.director,
+        'pending', '', '', '', savedAt
+      ]);
+      return ok();
+    }
+
+    // ── 4. SAVE INDENT ──
+    if (data.type === 'indent') {
+      var sh2 = ss.getSheetByName('Indents');
+      if (!sh2) {
+        sh2 = ss.insertSheet('Indents');
+        var h2 = ['Indent No','Date','Project','Work Nature','Checklist','S.No',
+          'Mat Code','Description','Spec','UoM','Proj Qty','Received','Balance',
+          'Net Req','Justification','IndentBy','Planning','Stores','PM','PC',
+          'VP','President','Saved At'];
+        sh2.getRange(1, 1, 1, h2.length).setValues([h2])
+          .setBackground('#1a2744').setFontColor('#fff').setFontWeight('bold');
+      }
+      var items = data.items || [];
+      items.forEach(function(item) {
+        sh2.appendRow([
+          data.indentNo, data.date, data.projectName, data.workNature, data.checklist,
+          item.sno, item.materialCode, item.description, item.specification, item.uom,
+          item.projectQty, item.receivedQty, item.balanceReq, item.netReq, item.justification,
+          data.sigs[0]||'', data.sigs[1]||'', data.sigs[2]||'', data.sigs[3]||'',
+          data.sigs[4]||'', data.sigs[5]||'', data.sigs[6]||'', savedAt
+        ]);
+      });
+      return ok();
+    }
+
+    return ok();
+  } catch(err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ success: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function ok() {
+  return ContentService
+    .createTextOutput(JSON.stringify({ success: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var action = (e && e.parameter) ? e.parameter.action : '';
+  if (action === 'getAll') {
+    var result = { success: true, rfa: [], indent: [] };
+    var rfaSh = ss.getSheetByName('RFA');
+    var indSh = ss.getSheetByName('Indents');
+    if (rfaSh && rfaSh.getLastRow() > 1)
+      result.rfa = rfaSh.getRange(1, 1, rfaSh.getLastRow(), Math.max(rfaSh.getLastColumn(), 25)).getValues();
+    if (indSh && indSh.getLastRow() > 1)
+      result.indent = indSh.getRange(1, 1, indSh.getLastRow(), indSh.getLastColumn()).getValues();
+    return ContentService
+      .createTextOutput(JSON.stringify(result))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  return ok();
+}`;
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+let cfg = {};
+let uploadedFiles = []; // {name, size, status, driveUrl}
+let apprModalRefNo = '';
+const APPROVER_ROLES = [
+  {key:'initiator',label:'Initiator'},
+  {key:'planning',label:'Planning Dept'},
+  {key:'pm',label:'Project Manager'},
+  {key:'pc',label:'Project Coordinator'},
+  {key:'vp',label:'Vice President'},
+  {key:'president',label:'President'},
+  {key:'director',label:'Director'}
+];
+
+// ══════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  loadCfg();
+  setDates();
+  addItemRow();
+  addCostRow();
+  buildApprGrid();
+  document.getElementById('scriptCode').value = SCRIPT_CODE.trim();
+  updateHomeStats();
+  renderRecent();
+});
+
+function setDates() {
+  const d = new Date();
+  const fmt = () => `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+  const today = fmt();
+  document.getElementById('rfaDate').textContent = today;
+  document.getElementById('indentDate').textContent = today;
+  document.getElementById('heroDate').innerHTML = `<strong>${today}</strong>`;
+}
+
+function loadCfg() {
+  const s = localStorage.getItem('draiplCfg2');
+  cfg = s ? JSON.parse(s) : {};
+  // Suggest next RFA ref
+  const prefix = cfg.rfaPrefix || 'DRAIPL/NWS/RFA/2026';
+  const nextNo = (cfg.rfaCounter||0) + 1;
+  document.getElementById('rfaRefInput').placeholder = `${prefix}/${String(nextNo).padStart(3,'0')}`;
+  // Suggest next indent no
+  const iPrefix = cfg.indentPrefix || 'NWS';
+  const iNext = (cfg.indentCounter||0) + 1;
+  document.getElementById('indentNoInput').placeholder = `${iPrefix}-${String(iNext).padStart(4,'0')}`;
+  updateSheetsStatus();
+}
+
+function updateSheetsStatus() {
+  const el = document.getElementById('dc-sheets');
+  if (cfg.scriptUrl) { el.textContent='✓ Connected'; el.style.color='var(--ok)'; }
+  else { el.textContent='Not Set'; el.style.color='#aaa'; }
+}
+
+// ══════════════════════════════════════════════════
+//  VIEW SWITCHING
+// ══════════════════════════════════════════════════
+function showView(name, tabEl) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+  if (name==='summary') filterSummary();
+  if (name==='home') updateHomeStats();
+}
+
+// ══════════════════════════════════════════════════
+//  APPROVAL GRID (in RFA form)
+// ══════════════════════════════════════════════════
+function buildApprGrid() {
+  const grid = document.getElementById('apprGrid');
+  grid.innerHTML = APPROVER_ROLES.map(r => `
+    <div class="appr-card" id="appr_${r.key}">
+      <div class="appr-card-hdr pending" id="apprHdr_${r.key}">
+        <span>${r.label}</span><span id="apprStatusIcon_${r.key}">⏳</span>
+      </div>
+      <div class="appr-card-body">
+        <div class="appr-name" id="apprName_${r.key}">—</div>
+        <div class="appr-role">${r.label}</div>
+        <select class="appr-status-sel" id="apprSel_${r.key}" onchange="updateApprCard('${r.key}')">
+          <option value="pending">⏳ Pending</option>
+          <option value="approved">✅ Approved</option>
+          <option value="rejected">❌ Rejected</option>
+        </select>
+        <input type="date" class="appr-date-inp" id="apprDate_${r.key}" placeholder="Approval date">
+      </div>
+    </div>`).join('');
+  // Sync names from circ inputs
+  syncApprNames();
+}
+
+function syncApprNames() {
+  const map = {initiator:'circ_initiator',planning:'circ_planning',pm:'circ_pm',pc:'circ_pc',vp:'circ_vp',president:'circ_president',director:'circ_director'};
+  Object.entries(map).forEach(([key,id]) => {
+    const el = document.getElementById(id);
+    const nameEl = document.getElementById('apprName_'+key);
+    if (el && nameEl) nameEl.textContent = el.value || '—';
+  });
+}
+// Sync names live
+['circ_initiator','circ_planning','circ_pm','circ_pc','circ_vp','circ_president','circ_director'].forEach(id => {
+  document.addEventListener('input', e => { if (e.target.id === id) syncApprNames(); });
+});
+
+function updateApprCard(key) {
+  const sel = document.getElementById('apprSel_'+key).value;
+  const hdr = document.getElementById('apprHdr_'+key);
+  const icon = document.getElementById('apprStatusIcon_'+key);
+  const card = document.getElementById('appr_'+key);
+  hdr.className = 'appr-card-hdr ' + sel;
+  icon.textContent = sel==='approved'?'✅':sel==='rejected'?'❌':'⏳';
+}
+
+function getApprovalData() {
+  return APPROVER_ROLES.map(r => ({
+    key: r.key, label: r.label,
+    name: document.getElementById('apprName_'+r.key)?.textContent||'',
+    status: document.getElementById('apprSel_'+r.key)?.value||'pending',
+    date: document.getElementById('apprDate_'+r.key)?.value||''
+  }));
+}
+
+function setApprovalData(apprArr) {
+  if (!apprArr) return;
+  apprArr.forEach(a => {
+    const sel = document.getElementById('apprSel_'+a.key);
+    const dt = document.getElementById('apprDate_'+a.key);
+    if (sel) { sel.value = a.status||'pending'; updateApprCard(a.key); }
+    if (dt) dt.value = a.date||'';
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  UPLOAD SYSTEM
+// ══════════════════════════════════════════════════
+function dragOver(e) { e.preventDefault(); document.getElementById('uploadArea').classList.add('drag-over'); }
+function dragLeave(e) { document.getElementById('uploadArea').classList.remove('drag-over'); }
+function dropFile(e) { e.preventDefault(); dragLeave(e); handleFiles(e.dataTransfer.files); }
+
+function handleFiles(files) {
+  [...files].forEach(f => {
+    if (!uploadedFiles.find(x => x.name===f.name && x.size===f.size)) {
+      uploadedFiles.push({ file:f, name:f.name, size:f.size, status:'ready', driveUrl:'' });
+    }
+  });
+  renderFilesList();
+}
+
+function removeFile(i) { uploadedFiles.splice(i,1); renderFilesList(); }
+function getFileIcon(name) {
+  const ext = name.split('.').pop().toLowerCase();
+  return {pdf:'📄',doc:'📝',docx:'📝',xlsx:'📊',xls:'📊',jpg:'🖼',jpeg:'🖼',png:'🖼'}[ext]||'📎';
+}
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes+'B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1)+'KB';
+  return (bytes/1048576).toFixed(1)+'MB';
+}
+
+async function uploadFilesToDrive(rfaRef) {
+  if (!cfg.scriptUrl || !uploadedFiles.length) return;
+  // Check file size - Apps Script limit ~50MB per request, but practically keep under 5MB per file
+  const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+  for (let i = 0; i < uploadedFiles.length; i++) {
+    const f = uploadedFiles[i];
+    if (f.driveUrl) continue; // already uploaded
+    if (f.size > MAX_SIZE) {
+      f.status = 'error';
+      f.errorMsg = 'File too large (max 5MB)';
+      renderFilesList();
+      showToast(`${f.name}: 5MB se bada file upload nahi ho sakta`, true);
+      continue;
+    }
+    f.status = 'uploading';
+    renderFilesList();
+    try {
+      // Get proper MIME type
+      const mimeType = f.file.type || guessMime(f.name);
+      // Read as base64
+      const base64Full = await fileToBase64(f.file);
+      const base64Data = base64Full.split(',')[1]; // remove "data:...;base64," prefix
+      // Build payload — type:'upload' is handled in Apps Script doPost
+      const payload = {
+        type: 'upload',
+        fileName: `${rfaRef.replace(/[\/\\:*?"<>|]/g,'_')}_${f.name}`,
+        fileData: base64Data,
+        mimeType: mimeType,
+        folderId: cfg.driveFolder || ''
+      };
+      const res = await fetch(cfg.scriptUrl, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'text/plain' }
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); }
+      catch(e) { throw new Error('Invalid response: ' + text.substring(0,100)); }
+      if (data.success) {
+        f.driveUrl = data.fileUrl;
+        f.fileId = data.fileId;
+        f.status = 'done';
+        showToast(`✓ ${f.name} Drive mein save hua!`);
+      } else {
+        f.status = 'error';
+        f.errorMsg = data.error || 'Upload failed';
+        showToast(`${f.name} upload failed: ${data.error}`, true);
+      }
+    } catch(e) {
+      f.status = 'error';
+      f.errorMsg = e.message;
+      showToast(`Upload error: ${e.message}`, true);
+    }
+    renderFilesList();
+  }
+}
+
+function guessMime(filename) {
+  const ext = filename.split('.').pop().toLowerCase();
+  const map = {
+    pdf: 'application/pdf',
+    doc: 'application/msword',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    xls: 'application/vnd.ms-excel',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+    txt: 'text/plain', csv: 'text/csv'
+  };
+  return map[ext] || 'application/octet-stream';
+}
+
+function renderFilesList() {
+  const el = document.getElementById('filesList');
+  if (!uploadedFiles.length) { el.innerHTML=''; return; }
+  el.innerHTML = uploadedFiles.map((f,i) => {
+    let statusHtml = '';
+    if (f.driveUrl) {
+      statusHtml = `<a href="${f.driveUrl}" target="_blank" class="file-status fs-done" style="text-decoration:none;cursor:pointer">✓ View Drive</a>`;
+    } else if (f.status === 'uploading') {
+      statusHtml = `<span class="file-status fs-uploading">⏳ Uploading...</span>`;
+    } else if (f.status === 'error') {
+      statusHtml = `<span class="file-status fs-error" title="${f.errorMsg||''}">❌ Error</span>`;
+    } else {
+      statusHtml = `<span class="file-status" style="background:#e8ecf8;color:var(--ind)">📋 Ready</span>`;
+    }
+    return `<div class="file-item">
+      <span class="file-icon">${getFileIcon(f.name)}</span>
+      <span class="file-name">${f.name}</span>
+      <span class="file-size">${formatSize(f.size)}</span>
+      ${statusHtml}
+      <button class="file-remove" onclick="removeFile(${i})" title="Remove">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function fileToBase64(file) {
+  return new Promise((res,rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+// ══════════════════════════════════════════════════
+//  RFA FORM
+// ══════════════════════════════════════════════════
+function addCostRow() {
+  const tbody = document.getElementById('costBody');
+  const sn = tbody.rows.length + 1;
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${String(sn).padStart(2,'0')}</td><td class="lc"><input type="text" placeholder="Description..."></td><td><input type="number" placeholder="0" min="0" oninput="recalcTotal()"></td><td><button class="del-btn" onclick="delCostRow(this)">✕</button></td>`;
+  tbody.appendChild(tr);
+  recalcTotal();
+}
+function delCostRow(btn) {
+  if (document.getElementById('costBody').rows.length===1) return;
+  btn.closest('tr').remove();
+  [...document.getElementById('costBody').rows].forEach((r,i)=>r.cells[0].textContent=String(i+1).padStart(2,'0'));
+  recalcTotal();
+}
+function recalcTotal() {
+  let total = 0;
+  document.querySelectorAll('#costBody tr').forEach(r => total += parseFloat(r.querySelectorAll('input')[1]?.value||0));
+  document.getElementById('costTotal').textContent = total.toLocaleString('en-IN');
+  document.getElementById('rfaProposedAmt').value = 'Rs. ' + total.toLocaleString('en-IN');
+}
+
+function getRFARef() { return document.getElementById('rfaRefInput').value.trim() || document.getElementById('rfaRefInput').placeholder; }
+
+function collectRFA() {
+  const costItems = [...document.querySelectorAll('#costBody tr')].map(r => {
+    const ins = r.querySelectorAll('input');
+    return {desc:ins[0]?.value||'', amount:ins[1]?.value||'0'};
+  });
+  return {
+    type:'rfa',
+    refNo: getRFARef(),
+    date: document.getElementById('rfaDate').textContent,
+    project: document.getElementById('rfaProject').value.trim(),
+    division: document.getElementById('rfaDivision').value.trim(),
+    location: document.getElementById('rfaLocation').value.trim(),
+    agency: document.getElementById('rfaAgency').value.trim(),
+    urgency: document.getElementById('rfaUrgency').value,
+    attachments: document.getElementById('rfaAttachments').value.trim(),
+    serviceDesc: document.getElementById('rfaServiceDesc').value.trim(),
+    justification: document.getElementById('rfaJustification').value.trim(),
+    budget: document.getElementById('rfaBudget').value.trim(),
+    enclosure: document.getElementById('rfaEnclosure').value.trim(),
+    proposedAmt: document.getElementById('rfaProposedAmt').value.trim(),
+    costItems,
+    circ:{
+      initiator:document.getElementById('circ_initiator').value,
+      planning:document.getElementById('circ_planning').value,
+      pm:document.getElementById('circ_pm').value,
+      pc:document.getElementById('circ_pc').value,
+      vp:document.getElementById('circ_vp').value,
+      president:document.getElementById('circ_president').value,
+      director:document.getElementById('circ_director').value
+    },
+    overallStatus: document.getElementById('rfaOverallStatus').value,
+    finalApprDate: document.getElementById('rfaFinalApprDate').value,
+    approvals: getApprovalData(),
+    uploadedFiles: uploadedFiles.map(f=>({name:f.name, driveUrl:f.driveUrl||''}))
+  };
+}
+
+async function saveRFA() {
+  if (!cfg.scriptUrl) { openConfig(); showToast('Pehle configure karein!',true); return; }
+  const data = collectRFA();
+  if (!data.serviceDesc) { showToast('Service Description daalna zaroori hai!',true); return; }
+  showToast('Saving RFA...',false,true);
+  // Upload files first
+  if (uploadedFiles.some(f=>!f.driveUrl)) await uploadFilesToDrive(data.refNo);
+  try {
+    const r = await fetch(cfg.scriptUrl, {method:'POST', body:JSON.stringify(data), headers:{'Content-Type':'text/plain'}});
+    const res = await r.json();
+    if (res.success) {
+      saveLocalCache({type:'rfa', no:data.refNo, project:data.project, date:data.date, desc:data.serviceDesc, amount:data.proposedAmt, status:data.overallStatus});
+      showToast('✓ RFA saved! Ref: '+data.refNo);
+      updateHomeStats(); renderRecent();
+    } else showToast('Error: '+(res.error||'Unknown'),true);
+  } catch(e) { showToast('Save failed!',true); }
+}
+
+function newRFA() {
+  if (!confirm('Naya RFA banayenge? Current data clear ho jayega.')) return;
+  document.getElementById('rfaRefInput').value='';
+  document.getElementById('rfaServiceDesc').value='';
+  document.getElementById('rfaJustification').value='';
+  document.getElementById('rfaBudget').value='';
+  document.getElementById('rfaOverallStatus').value='pending';
+  document.getElementById('rfaFinalApprDate').value='';
+  document.getElementById('costBody').innerHTML=''; addCostRow();
+  uploadedFiles=[]; renderFilesList();
+  // Reset approval grid
+  APPROVER_ROLES.forEach(r => {
+    const sel=document.getElementById('apprSel_'+r.key);
+    const dt=document.getElementById('apprDate_'+r.key);
+    if(sel){sel.value='pending';updateApprCard(r.key);}
+    if(dt) dt.value='';
+  });
+  // suggest next ref
+  const prefix=cfg.rfaPrefix||'DRAIPL/NWS/RFA/2026';
+  const next=(cfg.rfaCounter||0)+1;
+  document.getElementById('rfaRefInput').placeholder=`${prefix}/${String(next).padStart(3,'0')}`;
+}
+
+function printRFA() {
+  document.body.classList.add('printing-rfa');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('printing-rfa'),500);
+}
+
+// ══════════════════════════════════════════════════
+//  INDENT FORM
+// ══════════════════════════════════════════════════
+function addItemRow() {
+  const tbody = document.getElementById('itemsBody');
+  const sno = tbody.rows.length+1;
+  const tr = document.createElement('tr');
+  tr.innerHTML=`<td style="font-weight:700;color:var(--sub)">${sno}</td><td><input type="text" placeholder="Code..."></td><td class="lc"><input type="text" placeholder="Description..."></td><td class="lc"><input type="text" placeholder="Spec..."></td><td><input type="text" placeholder="MT" style="width:38px"></td><td><input type="number" step="0.001" min="0" oninput="calcBal(this)"></td><td><input type="number" step="0.001" min="0" oninput="calcBal(this)"></td><td><input type="number" step="0.001" readonly style="background:#f0f4e8;cursor:default"></td><td><input type="number" step="0.001" min="0"></td><td class="lc"><textarea placeholder="Reason..."></textarea></td><td><button class="del-btn" onclick="delItemRow(this)">✕</button></td>`;
+  tbody.appendChild(tr);
+}
+function delItemRow(btn) {
+  if(document.getElementById('itemsBody').rows.length===1){showToast('Min 1 row!',true);return;}
+  btn.closest('tr').remove();
+  [...document.getElementById('itemsBody').rows].forEach((r,i)=>r.cells[0].textContent=i+1);
+}
+function calcBal(inp) {
+  const tr=inp.closest('tr');
+  const nums=tr.querySelectorAll('input[type=number]');
+  const bal=Math.max(0,(parseFloat(nums[0].value)||0)-(parseFloat(nums[1].value)||0));
+  nums[2].value=bal>0?bal.toFixed(3):'';
+}
+
+function getIndentNo() { return document.getElementById('indentNoInput').value.trim() || document.getElementById('indentNoInput').placeholder; }
+
+function collectIndent() {
+  const rows=document.getElementById('itemsBody').rows;
+  const items=[...rows].map(r=>{
+    const ins=r.querySelectorAll('input');
+    return {sno:r.cells[0].textContent,materialCode:ins[0].value,description:ins[1].value,specification:ins[2].value,uom:ins[3].value,projectQty:ins[4].value||'0',receivedQty:ins[5].value||'-',balanceReq:ins[6].value||'0',netReq:ins[7].value||'0',justification:r.querySelector('textarea')?.value||''};
+  });
+  const checklist=['c1','c2','c3','c4','c5'].filter(id=>document.getElementById(id).checked).map((_,i)=>['I','II','III','IV','V'][i]);
+  const wn=document.querySelector('input[name=wn]:checked');
+  const sigs=[0,1,2,3,4,5,6].map(i=>document.getElementById('sig'+i)?.value||'');
+  return {type:'indent', indentNo:getIndentNo(), date:document.getElementById('indentDate').textContent, projectName:document.getElementById('indentProject').value.trim(), workNature:wn?wn.value:'', checklist:checklist.join(', '), items, sigs};
+}
+
+async function saveIndent() {
+  if(!cfg.scriptUrl){openConfig();showToast('Pehle configure karein!',true);return;}
+  const data=collectIndent();
+  if(!data.projectName){showToast('Project Name daalna zaroori!',true);return;}
+  if(data.items.every(i=>!i.description)){showToast('Koi item nahi!',true);return;}
+  showToast('Saving...',false,true);
+  try{
+    const r=await fetch(cfg.scriptUrl,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'text/plain'}});
+    const res=await r.json();
+    if(res.success){
+      const desc=data.items.map(i=>i.description).filter(Boolean).join(', ');
+      saveLocalCache({type:'indent',no:data.indentNo,project:data.projectName,date:data.date,desc});
+      showToast('✓ Indent saved! No: '+data.indentNo);
+      updateHomeStats(); renderRecent();
+    } else showToast('Error: '+(res.error||'Unknown'),true);
+  } catch(e){showToast('Save failed!',true);}
+}
+
+function newIndent() {
+  if(!confirm('Naya Indent banayenge?')) return;
+  document.getElementById('itemsBody').innerHTML='';
+  [0,1,2,3,4,5,6].forEach(i=>{const el=document.getElementById('sig'+i);if(el)el.value='';});
+  document.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);
+  document.querySelectorAll('input[name=wn]').forEach(i=>i.checked=false);
+  document.getElementById('indentNoInput').value='';
+  const iPrefix=cfg.indentPrefix||'NWS';
+  const iNext=(cfg.indentCounter||0)+1;
+  document.getElementById('indentNoInput').placeholder=`${iPrefix}-${String(iNext).padStart(4,'0')}`;
+  addItemRow();
+}
+
+function printIndent() {
+  // Collect live form data
+  const data = collectIndent();
+  const rows = data.items.map(item =>
+    `<tr>
+      <td>${item.sno}</td>
+      <td>${item.materialCode||''}</td>
+      <td style="text-align:left">${item.description||''}</td>
+      <td style="text-align:left">${item.specification||''}</td>
+      <td>${item.uom||''}</td>
+      <td>${item.projectQty||''}</td>
+      <td>${item.receivedQty||'-'}</td>
+      <td>${item.balanceReq||''}</td>
+      <td><strong>${item.netReq||''}</strong></td>
+      <td style="text-align:left;font-size:10px">${item.justification||''}</td>
+    </tr>`
+  ).join('');
+
+  const sigs = data.sigs || [];
+  const wn   = document.querySelector('input[name=wn]:checked')?.value || '';
+
+  // Checklist checked items
+  const ckLabels = ['Full Scope Estimation','Consumption Period Estimation','Net Requirement Estimation','Relevant Drawing / Specification','Global STO Check'];
+  const ckHTML = ckLabels.map((lbl,i) => {
+    const checked = document.getElementById('c'+(i+1))?.checked;
+    return `<div style="display:flex;align-items:center;gap:5px;padding:2px 0;font-size:10px">
+      <span style="width:12px;height:12px;border:1.5px solid #555;display:inline-block;border-radius:2px;background:${checked?'#1a2744':'#fff'};flex-shrink:0"></span>
+      <span>${['I','II','III','IV','V'][i]}. ${lbl}</span>
+    </div>`;
+  }).join('');
+
+  const win = window.open('', '_blank', 'width=1122,height=794');
+  win.document.write(`<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<title>Indent – ${data.indentNo}</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Sans 3',sans-serif;font-size:10.5px;color:#1a1a2e;background:#fff}
+
+  /* ── Header ── */
+  .hdr{background:#1a2744;color:#fff;text-align:center;padding:8px 14px 7px;border-bottom:3px solid #c0392b}
+  .cn{font-family:'Libre Baskerville',serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px}
+  .ca{font-size:10px;color:#b0bfd6;margin-top:1px}
+
+  /* ── Meta bar ── */
+  .meta{background:#2c3e6b;color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:5px 14px;font-size:11px}
+  .meta strong{color:#ffd580}
+
+  /* ── Title ── */
+  .ttl{text-align:center;padding:5px;background:#f0ede4;font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2c3e6b;border-bottom:1px solid #c8c5ba}
+
+  /* ── Checklist / Work Nature ── */
+  .ck-wrap{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #c8c5ba}
+  .ck-panel{padding:5px 12px;border-right:1px solid #c8c5ba}
+  .ck-panel:last-child{border-right:none}
+  .pt{font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:#2c3e6b;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid #c8c5ba}
+
+  /* ── Items Table ── */
+  table{width:100%;border-collapse:collapse}
+  thead tr{background:#2c3e6b;color:#fff}
+  th{padding:6px 5px;font-size:9px;font-weight:700;border:1px solid rgba(255,255,255,.15);text-align:center;vertical-align:middle;line-height:1.3}
+  tbody tr:nth-child(even){background:#f7f5ef}
+  td{padding:5px 5px;border:1px solid #c8c5ba;text-align:center;vertical-align:middle;font-size:10.5px}
+
+  /* ── Signature ── */
+  .sig-wrap{border-top:2px solid #2c3e6b;margin-top:0}
+  .sig-tbl{width:100%;border-collapse:collapse}
+  .sig-tbl td{border:1px solid #c8c5ba;text-align:center;vertical-align:top;padding:0;width:14.28%}
+  .sl{background:#2c3e6b;color:#fff;font-size:8px;font-weight:700;text-transform:uppercase;padding:3px 2px;letter-spacing:0.3px}
+  .sb{height:42px;padding:3px;font-size:10px;color:#333}
+
+  @page{size:A4 landscape;margin:8mm}
+  @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="cn">Dineshchandra R. Agrawal Infracon Pvt. Limited</div>
+    <div class="ca">401, The Grand Mall, S.M. Road Ambawadi, Ahmedabad Gujarat – 380015</div>
+  </div>
+  <div class="meta">
+    <span>PROJECT: <strong>${data.projectName||''}</strong></span>
+    <span>Sr. No.: <strong>${data.indentNo}</strong></span>
+    <span>Date: <strong>${document.getElementById('indentDate').textContent}</strong></span>
+  </div>
+  <div class="ttl">Purchase Indent</div>
+
+  <div class="ck-wrap">
+    <div class="ck-panel">
+      <div class="pt">Checklist before creation of PR (Excel File Only)</div>
+      ${ckHTML}
+    </div>
+    <div class="ck-panel">
+      <div class="pt">Work Nature Details</div>
+      <div style="display:flex;align-items:center;gap:5px;padding:2px 0;font-size:10px">
+        <span style="width:12px;height:12px;border:1.5px solid #555;border-radius:50%;display:inline-block;background:${wn==='Charted'?'#1a2744':'#fff'};flex-shrink:0"></span>
+        <span>I. Charted</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;padding:2px 0;font-size:10px">
+        <span style="width:12px;height:12px;border:1.5px solid #555;border-radius:50%;display:inline-block;background:${wn==='Non-Charted'?'#1a2744':'#fff'};flex-shrink:0"></span>
+        <span>II. Non-Charted</span>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28px">S.No.</th>
+        <th style="width:68px">Material<br>Code</th>
+        <th style="min-width:130px">Description of Material</th>
+        <th style="min-width:90px">Specification</th>
+        <th style="width:40px">UoM</th>
+        <th style="width:68px">Project<br>Required Qty.</th>
+        <th style="width:68px">Received<br>till date</th>
+        <th style="width:68px">Balance<br>Requirement</th>
+        <th style="width:68px">Net<br>Requirement</th>
+        <th style="min-width:130px">Reason / Purpose / Justification</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>
+
+  <div class="sig-wrap">
+    <table class="sig-tbl">
+      <tr>
+        ${['Indent By','Planning Dept','Stores Dept','Project Manager','Project Co Ordinator','Vice President','President (Operations)']
+          .map((lbl,i) => `<td><div class="sl">${lbl}</div><div class="sb">${sigs[i]||''}</div></td>`)
+          .join('')}
+      </tr>
+    </table>
+  </div>
+<script>
+  window.onload = function() {
+    // Small delay to ensure fonts load
+    setTimeout(function(){ window.print(); }, 400);
+  };
+<\/script>
+</body></html>`);
+  win.document.close();
+}
+
+// ══════════════════════════════════════════════════
+//  LOCAL CACHE
+// ══════════════════════════════════════════════════
+function saveLocalCache(doc) {
+  let cache=JSON.parse(localStorage.getItem('draiplCache2')||'[]');
+  cache=cache.filter(d=>d.no!==doc.no);
+  cache.unshift(doc);
+  if(cache.length>60) cache=cache.slice(0,60);
+  localStorage.setItem('draiplCache2',JSON.stringify(cache));
+}
+function getCache(){return JSON.parse(localStorage.getItem('draiplCache2')||'[]');}
+
+function updateHomeStats() {
+  const cache=getCache();
+  let rfaCount=0,indCount=0,pendCount=0,apprCount=0;
+  cache.forEach(d=>{
+    if(d.type==='rfa'){rfaCount++;if(d.status==='approved')apprCount++;else if(d.status!=='rejected')pendCount++;}
+    else indCount++;
+  });
+  document.getElementById('dc-rfa').textContent=rfaCount;
+  document.getElementById('dc-indent').textContent=indCount;
+  document.getElementById('dc-pending').textContent=pendCount;
+  document.getElementById('dc-approved').textContent=apprCount;
+}
+
+function renderRecent() {
+  const cache=getCache();
+  const el=document.getElementById('recentList');
+  if(!cache.length){el.innerHTML='<div class="empty-box">Koi document save nahi hua abhi.</div>';return;}
+  const statusPill=s=>{
+    const map={pending:'pill-pending ⏳ Pending',approved:'pill-approved ✅ Approved',rejected:'pill-rejected ❌ Rejected',partial:'pill-partial 📝 Partial'};
+    const v=map[s]||'';const parts=v.split(' ');
+    return s?`<span class="status-pill ${parts[0]}">${parts.slice(1).join(' ')}</span>`:'';
+  };
+  el.innerHTML=cache.slice(0,8).map(d=>`
+    <div class="rec-item">
+      <span class="rec-badge ${d.type}-badge">${d.type.toUpperCase()}</span>
+      <div class="rec-info"><div class="rec-no">${d.no}</div><div class="rec-proj">${d.project||''} — ${(d.desc||'').substring(0,50)}</div></div>
+      ${d.type==='rfa'?statusPill(d.status):''}
+      <div class="rec-meta">${d.date||''}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+//  SUMMARY
+// ══════════════════════════════════════════════════
+let summaryDocs={rfa:[],indent:[]};
+let activeSumType='all', activeSumStatus='all';
+
+function setSummaryType(type,btnEl) {
+  activeSumType=type;
+  document.querySelectorAll('.type-btns .tb').forEach(b=>b.classList.remove('active'));
+  if(btnEl) btnEl.classList.add('active');
+  else {
+    const m={all:'.ta-all',rfa:'.ta-rfa',indent:'.ta-ind'};
+    document.querySelector(m[type])?.classList.add('active');
+  }
+  // Show/hide status filters only for rfa or all
+  const sfbtns=document.getElementById('statusFilterBtns');
+  sfbtns.style.display=(type==='indent')?'none':'flex';
+  filterSummary();
+}
+
+function setStatusFilter(status,btnEl) {
+  activeSumStatus=status;
+  document.querySelectorAll('.sfb').forEach(b=>b.classList.remove('active'));
+  if(btnEl) btnEl.classList.add('active');
+  filterSummary();
+}
+
+async function loadAllSummary() {
+  if(!cfg.scriptUrl){showToast('Pehle configure karein!',true);return;}
+  document.getElementById('summaryContent').innerHTML='<div class="no-data"><div class="ndi" style="animation:spin 1s linear infinite;display:inline-block">⏳</div><div>Loading from Google Sheets...</div></div>';
+  try{
+    const r=await fetch(cfg.scriptUrl+'?action=getAll&t='+Date.now());
+    const res=await r.json();
+    if(res.success){
+      summaryDocs.rfa=parseRFARows(res.rfa||[]);
+      summaryDocs.indent=parseIndentRows(res.indent||[]);
+      buildSumFilters();
+      filterSummary();
+      showToast(`✓ ${summaryDocs.rfa.length} RFAs + ${summaryDocs.indent.length} Indents loaded`);
+      updateHomeStats();
+    } else showToast('Load failed',true);
+  } catch(e){showToast('Error: '+e.message,true);}
+}
+
+function parseRFARows(rows) {
+  if(!rows||rows.length<2) return [];
+  return rows.slice(1).filter(r=>r[0]).map(r=>{
+    let appr=[];
+    try{appr=JSON.parse(r[23]||'[]');}catch(e){}
+    return {
+      type:'rfa',no:r[0],date:r[1],project:r[2],division:r[3],location:r[4],
+      agency:r[5],urgency:r[6],serviceDesc:r[7],justification:r[8],budget:r[9],
+      enclosure:r[10],proposedAmt:r[11],costItemsRaw:r[12],
+      circ:{initiator:r[13],planning:r[14],pm:r[15],pc:r[16],vp:r[17],president:r[18],director:r[19]},
+      overallStatus:r[21]||'pending',finalApprDate:r[22]||'',approvals:appr,savedAt:r[24]
+    };
+  });
+}
+
+function parseIndentRows(rows) {
+  if(!rows||rows.length<2) return [];
+  const map={};
+  rows.slice(1).forEach(r=>{
+    if(!r[0])return;
+    const k=r[0];
+    if(!map[k]) map[k]={type:'indent',no:r[0],date:r[1],project:r[2],workNature:r[3],checklist:r[4],items:[],sigs:[r[15],r[16],r[17],r[18],r[19],r[20],r[21]],savedAt:r[22]};
+    map[k].items.push({sno:r[5],materialCode:r[6],description:r[7],specification:r[8],uom:r[9],projectQty:r[10],receivedQty:r[11],balanceReq:r[12],netReq:r[13],justification:r[14]});
+  });
+  return Object.values(map).sort((a,b)=>b.no.localeCompare(a.no));
+}
+
+function buildSumFilters() {
+  const all=[...summaryDocs.rfa,...summaryDocs.indent];
+  const projs=[...new Set(all.map(d=>d.project).filter(Boolean))].sort();
+  const months=[...new Set(all.map(d=>{const p=(d.date||'').split('-');return p.length===3?`${p[1]}-${p[2]}`:null;}).filter(Boolean))].sort().reverse();
+  const pSel=document.getElementById('sumProjectFilter');
+  pSel.innerHTML='<option value="">All Projects</option>'+projs.map(p=>`<option value="${p}">${p}</option>`).join('');
+  const mSel=document.getElementById('sumMonthFilter');
+  mSel.innerHTML='<option value="">All Months</option>'+months.map(m=>{const[mm,yy]=m.split('-');const mn=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(mm)]||mm;return`<option value="${m}">${mn} ${yy}</option>`;}).join('');
+}
+
+function filterSummary() {
+  const q=document.getElementById('sumSearch').value.toLowerCase().trim();
+  const proj=document.getElementById('sumProjectFilter').value;
+  const month=document.getElementById('sumMonthFilter').value;
+  const fn=doc=>{
+    if(proj&&doc.project!==proj)return false;
+    if(month){const p=(doc.date||'').split('-');if(p.length!==3||`${p[1]}-${p[2]}`!==month)return false;}
+    if(q){const hay=[doc.no,doc.project,doc.date,doc.serviceDesc||'',doc.description||'',...(doc.items||[]).map(i=>`${i.description} ${i.materialCode}`)].join(' ').toLowerCase();if(!hay.includes(q))return false;}
+    return true;
+  };
+  let rfaDocs=summaryDocs.rfa.filter(fn);
+  let indDocs=summaryDocs.indent.filter(fn);
+  // Status filter for RFA
+  if(activeSumStatus!=='all') rfaDocs=rfaDocs.filter(d=>d.overallStatus===activeSumStatus);
+  // Stats
+  const now=new Date();
+  const tm=`${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+  let pendCount=0,apprCount=0,totalAmt=0;
+  rfaDocs.forEach(d=>{
+    if(d.overallStatus==='approved')apprCount++;
+    else if(d.overallStatus!=='rejected')pendCount++;
+    const n=parseFloat((d.proposedAmt||'').replace(/[^0-9.]/g,''));
+    if(!isNaN(n))totalAmt+=n;
+  });
+  document.getElementById('ss-all').textContent=rfaDocs.length+indDocs.length;
+  document.getElementById('ss-rfa').textContent=rfaDocs.length;
+  document.getElementById('ss-pend').textContent=pendCount;
+  document.getElementById('ss-appr').textContent=apprCount;
+  document.getElementById('ss-ind').textContent=indDocs.length;
+  document.getElementById('ss-amt').textContent='₹'+totalAmt.toLocaleString('en-IN');
+  let docs=[];
+  if(activeSumType==='all') docs=[...rfaDocs,...indDocs].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  else if(activeSumType==='rfa') docs=rfaDocs;
+  else docs=indDocs;
+  renderSumBlocks(docs);
+}
+
+function renderSumBlocks(docs) {
+  const el=document.getElementById('summaryContent');
+  if(!docs.length){el.innerHTML='<div class="no-data"><div class="ndi">🔍</div><div>Koi document nahi mila.</div></div>';return;}
+  el.innerHTML=docs.map((d,i)=>d.type==='rfa'?buildRFABlock(d,i):buildIndentBlock(d,i)).join('');
+}
+
+const statusBadgeHtml=s=>{const m={pending:'sbh-badge" style="background:rgba(230,126,34,0.4)">⏳ Pending',approved:'sbh-badge" style="background:rgba(39,174,96,0.4)">✅ Approved',rejected:'sbh-badge" style="background:rgba(192,57,43,0.4)">❌ Rejected',partial:'sbh-badge" style="background:rgba(41,128,185,0.4)">📝 Partial'};return s?`<span class="${m[s]||'sbh-badge">'+s}</span>`:'';}
+
+function buildRFABlock(d,idx) {
+  let costItems=[];try{costItems=JSON.parse(d.costItemsRaw||'[]');}catch(e){}
+  const apprMini=(d.approvals&&d.approvals.length)?`<div class="appr-mini">${d.approvals.map(a=>`<div class="am-chip amc-${a.status||'pending'}"><div class="am-role">${a.label}</div><div class="am-name">${a.name||'—'}</div><div class="am-status ${a.status||'pending'}">${a.status==='approved'?'✅ Approved':a.status==='rejected'?'❌ Rejected':'⏳ Pending'}</div><div class="am-date">${a.date||''}</div></div>`).join('')}</div>`:'';
+  const costRows=costItems.map((c,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td class="left">${c.desc||'-'}</td><td class="amt-v">₹${parseFloat(c.amount||0).toLocaleString('en-IN')}</td></tr>`).join('');
+  const circ=d.circ||{};
+  return `<div class="sum-block">
+    <div class="sbh rfa-hdr" onclick="toggleBlock(${idx})">
+      <div class="sbh-l">
+        <span class="sbh-no">📋 ${d.no}</span>
+        <span class="sbh-badge">RFA</span>
+        ${statusBadgeHtml(d.overallStatus)}
+        ${d.urgency?`<span class="sbh-badge" style="background:${d.urgency==='High'?'rgba(192,57,43,0.5)':'rgba(230,126,34,0.4)'}">${d.urgency}</span>`:''}
+      </div>
+      <div class="sbh-meta"><span>📅 ${d.date||'-'}</span><span>🏗 ${d.project||'-'}</span>${d.proposedAmt?`<span>💰 ${d.proposedAmt}</span>`:''}</div>
+      <div class="sbh-r">
+        <button class="sbh-btn" onclick="event.stopPropagation();openApprModal('${d.no}',${idx})">🔖 Update Status</button>
+        <button class="sbh-btn" onclick="event.stopPropagation();printRFADoc(${idx})">🖨 Print</button>
+        <span class="sbh-arr" id="sarr-${idx}">▾</span>
+      </div>
+    </div>
+    <div class="sbb" id="sbb-${idx}">
+      <div class="sum-inner">
+        <div class="sum-dg">
+          <div class="sdi"><label>Division</label><span>${d.division||'-'}</span></div>
+          <div class="sdi"><label>Location</label><span>${d.location||'-'}</span></div>
+          <div class="sdi"><label>Urgency</label><span>${d.urgency||'-'}</span></div>
+          ${d.finalApprDate?`<div class="sdi"><label>Final Approval Date</label><span style="color:var(--ok);font-weight:700">${d.finalApprDate}</span></div>`:''}
+        </div>
+        ${d.serviceDesc?`<div style="background:var(--rfa-l);border-radius:3px;padding:7px 10px;margin-bottom:7px;font-size:12.5px"><strong style="font-size:10px;color:var(--rfa);text-transform:uppercase;letter-spacing:0.5px">Service Description</strong><br>${d.serviceDesc}</div>`:''}
+        ${d.justification?`<div style="background:#fff8e8;border-radius:3px;padding:7px 10px;margin-bottom:7px;font-size:12.5px"><strong style="font-size:10px;color:#b7770d;text-transform:uppercase;letter-spacing:0.5px">Justification</strong><br>${d.justification}</div>`:''}
+        ${apprMini}
+        ${costRows?`<table class="sum-tbl"><thead><tr><th style="width:36px">SN</th><th class="left">Cost Item</th><th style="width:130px">Amount</th></tr></thead><tbody>${costRows}</tbody><tfoot><tr><td colspan="2" style="font-weight:700;font-size:11px;text-align:right">TOTAL</td><td class="amt-v" style="font-weight:700">${d.proposedAmt||'-'}</td></tr></tfoot></table>`:''}
+      </div>
+      <div class="sfoot">
+        ${circ.initiator?`<span>Initiator: <strong>${circ.initiator}</strong></span>`:''}
+        ${circ.pm?`<span>PM: <strong>${circ.pm}</strong></span>`:''}
+        ${circ.vp?`<span>VP: <strong>${circ.vp}</strong></span>`:''}
+        ${d.savedAt?`<span style="margin-left:auto;color:#bbb;font-size:10.5px">Saved: ${d.savedAt}</span>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildIndentBlock(d,idx) {
+  const itemRows=(d.items||[]).map(item=>`<tr><td>${item.sno||''}</td><td class="left">${item.materialCode||'-'}</td><td class="left">${item.description||'-'}</td><td>${item.uom||'-'}</td><td><span class="qty-v">${item.projectQty||'0'}</span></td><td>${item.receivedQty||'-'}</td><td>${item.netReq||'0'}</td><td class="left" style="font-size:11px;color:#666">${item.justification||'-'}</td></tr>`).join('');
+  const sigs=d.sigs||[];
+  return `<div class="sum-block">
+    <div class="sbh ind-hdr" onclick="toggleBlock(${idx})">
+      <div class="sbh-l"><span class="sbh-no">📦 ${d.no}</span><span class="sbh-badge">INDENT</span><span class="sbh-badge">${d.items?.length||0} items</span></div>
+      <div class="sbh-meta"><span>📅 ${d.date||'-'}</span><span>🏗 ${d.project||'-'}</span>${d.workNature?`<span>🔖 ${d.workNature}</span>`:''}</div>
+      <div class="sbh-r">
+        <button class="sbh-btn" onclick="event.stopPropagation();printIndentDoc(${idx})">🖨 Print</button>
+        <span class="sbh-arr" id="sarr-${idx}">▾</span>
+      </div>
+    </div>
+    <div class="sbb" id="sbb-${idx}">
+      <div class="sum-inner">
+        <table class="sum-tbl"><thead><tr><th>S.No</th><th class="left">Mat.Code</th><th class="left">Description</th><th>UoM</th><th>Proj.Qty</th><th>Received</th><th>Net Req.</th><th class="left">Justification</th></tr></thead><tbody>${itemRows}</tbody></table>
+      </div>
+      <div class="sfoot">
+        ${d.checklist?`<span>Checklist: <strong>${d.checklist}</strong></span>`:''}
+        ${sigs[0]?`<span>Indent By: <strong>${sigs[0]}</strong></span>`:''}
+        ${sigs[3]?`<span>PM: <strong>${sigs[3]}</strong></span>`:''}
+        ${d.savedAt?`<span style="margin-left:auto;color:#bbb;font-size:10.5px">Saved: ${d.savedAt}</span>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleBlock(idx) {
+  const b=document.getElementById('sbb-'+idx);
+  const a=document.getElementById('sarr-'+idx);
+  b.classList.toggle('collapsed');
+  a.textContent=b.classList.contains('collapsed')?'▸':'▾';
+}
+
+// ══════════════════════════════════════════════════
+//  APPROVAL UPDATE MODAL
+// ══════════════════════════════════════════════════
+let currentApprIdx = -1;
+function openApprModal(refNo, idx) {
+  apprModalRefNo=refNo;
+  currentApprIdx=idx;
+  document.getElementById('apprModalRefNo').textContent='RFA: '+refNo;
+  // Get the doc
+  let docs=[];
+  if(activeSumType==='all') docs=[...summaryDocs.rfa,...summaryDocs.indent].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  else if(activeSumType==='rfa') docs=summaryDocs.rfa;
+  else docs=summaryDocs.indent;
+  const d=docs[idx];
+  // Build update grid
+  const grid=document.getElementById('apprUpdateGrid');
+  const roles=d?.approvals?.length ? d.approvals : APPROVER_ROLES.map(r=>({key:r.key,label:r.label,name:(d?.circ?.[r.key])||'',status:'pending',date:''}));
+  grid.innerHTML=roles.map((a,i)=>`
+    <div class="au-item">
+      <div class="au-role">${a.label}</div>
+      <div class="au-name">${a.name||'—'}</div>
+      <select class="au-sel" id="au_sel_${i}" onchange="updateAuItem(${i})">
+        <option value="pending" ${a.status==='pending'?'selected':''}>⏳ Pending</option>
+        <option value="approved" ${a.status==='approved'?'selected':''}>✅ Approved</option>
+        <option value="rejected" ${a.status==='rejected'?'selected':''}>❌ Rejected</option>
+      </select>
+      <input type="date" class="au-date" id="au_dt_${i}" value="${a.date||''}">
+    </div>`).join('');
+  document.getElementById('auOverallStatus').value=d?.overallStatus||'pending';
+  document.getElementById('auFinalDate').value=d?.finalApprDate||'';
+  document.getElementById('apprModal').classList.add('open');
+  // store roles count
+  document.getElementById('apprUpdateGrid').dataset.count=roles.length;
+  document.getElementById('apprUpdateGrid').dataset.roles=JSON.stringify(roles);
+}
+function updateAuItem(i){ /* visual feedback if needed */ }
+function closeApprModal(){document.getElementById('apprModal').classList.remove('open');}
+
+async function saveApprovalUpdate() {
+  if(!cfg.scriptUrl){showToast('Configure karein!',true);return;}
+  const grid=document.getElementById('apprUpdateGrid');
+  const count=parseInt(grid.dataset.count)||0;
+  const rolesData=JSON.parse(grid.dataset.roles||'[]');
+  const approvals=rolesData.map((a,i)=>({
+    key:a.key, label:a.label, name:a.name,
+    status:document.getElementById('au_sel_'+i)?.value||'pending',
+    date:document.getElementById('au_dt_'+i)?.value||''
+  }));
+  const payload={
+    type:'approval_update',
+    refNo:apprModalRefNo,
+    overallStatus:document.getElementById('auOverallStatus').value,
+    finalApprDate:document.getElementById('auFinalDate').value,
+    approvals
+  };
+  showToast('Saving approval...',false,true);
+  try{
+    const r=await fetch(cfg.scriptUrl,{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'text/plain'}});
+    const res=await r.json();
+    if(res.success){
+      // Update local
+      let docs=summaryDocs.rfa;
+      const d=docs.find(x=>x.no===apprModalRefNo);
+      if(d){d.overallStatus=payload.overallStatus;d.finalApprDate=payload.finalApprDate;d.approvals=approvals;}
+      // Update cache
+      let cache=getCache();
+      const c=cache.find(x=>x.no===apprModalRefNo);
+      if(c){c.status=payload.overallStatus;}
+      localStorage.setItem('draiplCache2',JSON.stringify(cache));
+      closeApprModal();
+      filterSummary();
+      updateHomeStats(); renderRecent();
+      showToast('✓ Approval status updated!');
+    } else showToast('Error: '+(res.error||'Unknown'),true);
+  } catch(e){showToast('Failed!',true);}
+}
+
+// ══════════════════════════════════════════════════
+//  PRINT FROM SUMMARY
+// ══════════════════════════════════════════════════
+function getDocAtIdx(idx) {
+  let docs=[];
+  if(activeSumType==='all') docs=[...summaryDocs.rfa,...summaryDocs.indent].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  else if(activeSumType==='rfa') docs=summaryDocs.rfa;
+  else docs=summaryDocs.indent;
+  return docs[idx];
+}
+
+function printRFADoc(idx) {
+  const d=getDocAtIdx(idx);
+  if(!d||d.type!=='rfa') return;
+  let ci=[];try{ci=JSON.parse(d.costItemsRaw||'[]');}catch(e){}
+  const circ=d.circ||{};
+  const apprRows=(d.approvals&&d.approvals.length)?d.approvals.map(a=>`<tr><td>${a.label}</td><td>${a.name||''}</td><td style="text-align:center;font-weight:700;color:${a.status==='approved'?'#1a6b3a':a.status==='rejected'?'#c0392b':'#e67e22'}">${a.status==='approved'?'✅ Approved':a.status==='rejected'?'❌ Rejected':'⏳ Pending'}</td><td style="text-align:center">${a.date||''}</td></tr>`).join(''):'';
+  const costR=ci.map((c,i)=>`<tr><td style="text-align:center">${String(i+1).padStart(2,'0')}</td><td>${c.desc||''}</td><td style="text-align:right;font-weight:700">Rs. ${parseFloat(c.amount||0).toLocaleString('en-IN')}</td></tr>`).join('');
+  const total=ci.reduce((s,c)=>s+parseFloat(c.amount||0),0);
+  const statusColor={approved:'#1a6b3a',rejected:'#c0392b',pending:'#e67e22',partial:'#2980b9'}[d.overallStatus]||'#e67e22';
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>RFA ${d.no}</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#1a1a2e;background:#fff;padding:0}
+.hdr{background:#1a2744;color:#fff;text-align:center;padding:10px 14px 8px;border-bottom:2.5px solid #c0392b}
+.cn{font-family:'Libre Baskerville',serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px}
+.ca{font-size:10px;color:#b0bfd6;margin-top:1px}
+.meta-bar{background:#2c3e6b;color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:5px 12px;font-size:11px}
+.meta-bar strong{color:#ffd580}
+.status-bar{text-align:center;padding:4px;font-size:11px;font-weight:700;letter-spacing:0.5px;color:#fff}
+.ttl{text-align:center;padding:5px;background:#f0ede4;font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2c3e6b;border-bottom:1px solid #c8c5ba;border-top:1px solid #c8c5ba}
+table{width:100%;border-collapse:collapse}
+.info-tbl td{padding:4px 9px;border:1px solid #c8c5ba;font-size:11px;vertical-align:top}
+.info-tbl td:first-child{font-weight:700;color:#2c3e6b;width:130px;background:#f7f5ef;font-size:10.5px}
+.cost-tbl thead{background:#2c3e6b;color:#fff}
+.cost-tbl th{padding:5px 7px;font-size:10px;text-align:center;border:1px solid rgba(255,255,255,.2)}
+.cost-tbl td{padding:4px 7px;border:1px solid #c8c5ba;font-size:11px}
+.total-row{background:#e8f5ee;font-weight:700;color:#1a6b3a}
+.circ-hdr{background:#2c3e6b;color:#fff;padding:4px 9px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-top:5px}
+.appr-hdr{background:#1a6b3a;color:#fff;padding:4px 9px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-top:5px}
+.circ-tbl th{background:#f0ede4;font-weight:700;font-size:10px;padding:4px 7px;border:1px solid #c8c5ba;color:#2c3e6b}
+.circ-tbl td{padding:5px 7px;border:1px solid #c8c5ba;font-size:11px}
+@page{size:A4 portrait;margin:12mm}
+</style></head><body>
+<div class="hdr"><div class="cn">Dineshchandra R. Agrawal Infracon Pvt. Limited</div><div class="ca">401, The Grand Mall, S.M. Road Ambawadi, Ahmedabad Gujarat – 380015</div></div>
+<div class="meta-bar"><span>PROJECT: <strong>${d.project||''}</strong></span><span>RFA Ref: <strong>${d.no}</strong></span><span>Date: <strong>${d.date||''}</strong></span></div>
+${d.overallStatus?`<div class="status-bar" style="background:${statusColor}">Status: ${d.overallStatus.toUpperCase()}${d.finalApprDate?' | Final Approval: '+d.finalApprDate:''}</div>`:''}
+<div class="ttl">Request for Approval (RFA)</div>
+<table class="info-tbl">
+<tr><td>Project</td><td>${d.project||''}</td><td style="width:120px;font-weight:700;color:#2c3e6b;background:#f7f5ef;font-size:10.5px">Project Division</td><td>${d.division||''}</td></tr>
+<tr><td>Project Location</td><td>${d.location||''}</td><td style="font-weight:700;color:#2c3e6b;background:#f7f5ef;font-size:10.5px">Level of Urgency</td><td><strong>${d.urgency||''}</strong></td></tr>
+<tr><td>Agency / Owner</td><td>${d.agency||''}</td><td style="font-weight:700;color:#2c3e6b;background:#f7f5ef;font-size:10.5px">Attachments</td><td>${d.attachments||'Attached'}</td></tr>
+<tr><td>1. Service Desc.</td><td colspan="3"><strong>${d.serviceDesc||''}</strong></td></tr>
+<tr><td>2. Justification</td><td colspan="3">${d.justification||''}</td></tr>
+<tr><td>3. Estimated Cost</td><td colspan="3">
+<table class="cost-tbl"><thead><tr><th style="width:36px">SN</th><th>Description of Item</th><th style="width:120px;text-align:right">Proposed Amount</th></tr></thead>
+<tbody>${costR}</tbody>
+<tfoot><tr class="total-row"><td colspan="2" style="text-align:right;padding-right:8px">TOTAL PROPOSED AMOUNT</td><td style="text-align:right">Rs. ${total.toLocaleString('en-IN')}</td></tr></tfoot>
+</table></td></tr>
+<tr><td>4. Proposed Amt.</td><td colspan="3"><strong>${d.proposedAmt||''}</strong></td></tr>
+<tr><td>5. Budget Provision</td><td colspan="3">${d.budget||''}</td></tr>
+<tr><td>6. Enclosure</td><td colspan="3">${d.enclosure||''}</td></tr>
+</table>
+<div class="circ-hdr">Circulation for Approval</div>
+<table class="circ-tbl"><thead><tr><th style="width:160px">Role</th><th>Name</th><th style="width:110px">Signature</th></tr></thead><tbody>
+<tr><td>Initiator</td><td>${circ.initiator||''}</td><td></td></tr>
+<tr><td>Planning Department</td><td>${circ.planning||''}</td><td></td></tr>
+<tr><td>Project Manager</td><td>${circ.pm||''}</td><td></td></tr>
+<tr><td>Project Coordinator</td><td>${circ.pc||''}</td><td></td></tr>
+<tr><td>Vice President</td><td>${circ.vp||''}</td><td></td></tr>
+</tbody></table>
+<div class="appr-hdr">Approved By</div>
+<table class="circ-tbl"><tbody>
+<tr><td style="width:160px">President</td><td>${circ.president||''}</td><td style="width:110px"></td></tr>
+<tr><td>Director</td><td>${circ.director||''}</td><td></td></tr>
+</tbody></table>
+${apprRows?`<div class="appr-hdr">Approval Status Record</div>
+<table class="circ-tbl"><thead><tr><th>Role</th><th>Name</th><th style="width:100px;text-align:center">Status</th><th style="width:90px;text-align:center">Date</th></tr></thead><tbody>${apprRows}</tbody></table>`:''}
+<script>window.onload=()=>window.print()<\/script></body></html>`);
+  win.document.close();
+}
+
+function printIndentDoc(idx) {
+  const d=getDocAtIdx(idx);
+  if(!d||d.type!=='indent') return;
+  const rows=(d.items||[]).map(item=>`<tr><td>${item.sno}</td><td>${item.materialCode||''}</td><td>${item.description||''}</td><td>${item.specification||''}</td><td>${item.uom||''}</td><td>${item.projectQty||''}</td><td>${item.receivedQty||'-'}</td><td>${item.balanceReq||''}</td><td><strong>${item.netReq||''}</strong></td><td style="font-size:10px">${item.justification||''}</td></tr>`).join('');
+  const sigs=d.sigs||[];
+  const win=window.open('','_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Indent ${d.no}</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Source Sans 3',sans-serif;font-size:10.5px;background:#fff}
+.hdr{background:#1a2744;color:#fff;text-align:center;padding:9px 12px;border-bottom:2.5px solid #c0392b}
+.cn{font-family:'Libre Baskerville',serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px}
+.ca{font-size:9.5px;color:#b0bfd6;margin-top:1px}
+.meta{background:#2c3e6b;color:#fff;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:5px 11px;font-size:10.5px}
+.meta strong{color:#ffd580}
+.ttl{text-align:center;padding:5px;background:#f0ede4;font-family:'Libre Baskerville',serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2c3e6b}
+table{width:100%;border-collapse:collapse}
+thead tr{background:#2c3e6b;color:#fff}
+th{padding:5px 5px;font-size:9px;font-weight:700;border:1px solid rgba(255,255,255,.15);text-align:center;vertical-align:middle;line-height:1.3}
+tbody tr:nth-child(even){background:#f7f5ef}
+td{padding:4px 5px;border:1px solid #c8c5ba;text-align:center;vertical-align:middle}
+.sig-tbl td{border:1px solid #c8c5ba;text-align:center;vertical-align:top;padding:0;width:14.28%}
+.sl{background:#2c3e6b;color:#fff;font-size:8.5px;font-weight:700;text-transform:uppercase;padding:3px 2px;letter-spacing:0.3px}
+.sb{height:40px;font-size:10px;padding:3px}
+@page{size:A4 landscape;margin:10mm}
+</style></head><body>
+<div class="hdr"><div class="cn">Dineshchandra R. Agrawal Infracon Pvt. Limited</div><div class="ca">401, The Grand Mall, S.M. Road Ambawadi, Ahmedabad Gujarat – 380015</div></div>
+<div class="meta"><span>PROJECT: <strong>${d.project||''}</strong></span><span>Sr.No: <strong>${d.no}</strong></span><span>Date: <strong>${d.date||''}</strong></span></div>
+<div class="ttl">Purchase Indent</div>
+<table><thead><tr><th>S.No</th><th>Mat.Code</th><th>Description</th><th>Specification</th><th>UoM</th><th>Proj.Qty</th><th>Received</th><th>Balance</th><th>Net Req.</th><th>Justification</th></tr></thead>
+<tbody>${rows}</tbody></table>
+<table class="sig-tbl" style="margin-top:5px;border-top:2px solid #2c3e6b">
+<tr>${['Indent By','Planning Dept','Stores Dept','Project Manager','Project Co-Ord.','Vice President','President (Ops)'].map((l,i)=>`<td><div class="sl">${l}</div><div class="sb">${sigs[i]||''}</div></td>`).join('')}</tr>
+</table>
+<script>window.onload=()=>window.print()<\/script></body></html>`);
+  win.document.close();
+}
+
+function printSummaryPage(){window.print();}
+
+// ══════════════════════════════════════════════════
+//  CONFIG MODAL
+// ══════════════════════════════════════════════════
+function openConfig(){
+  document.getElementById('cfgUrl').value=cfg.scriptUrl||'';
+  document.getElementById('cfgDriveFolder').value=cfg.driveFolder||'';
+  document.getElementById('cfgRfaPrefix').value=cfg.rfaPrefix||'DRAIPL/NWS/RFA/2026';
+  document.getElementById('cfgIndentPrefix').value=cfg.indentPrefix||'NWS';
+  document.getElementById('configModal').classList.add('open');
+  document.getElementById('testResult').style.display='none';
+  document.getElementById('driveTestResult').style.display='none';
+}
+
+async function testConnection() {
+  const url = document.getElementById('cfgUrl').value.trim();
+  const el = document.getElementById('testResult');
+  if (!url) { showResult(el,'URL daalna zaroori hai!','error'); return; }
+  showResult(el,'Testing...','info');
+  try {
+    const r = await fetch(url + '?action=test&t=' + Date.now());
+    const text = await r.text();
+    let data; try{ data=JSON.parse(text); }catch(e){ throw new Error('Invalid response — Apps Script deploy hua? URL sahi hai?'); }
+    if (data.success !== undefined) showResult(el,'✓ Connection successful! Apps Script kaam kar raha hai.','success');
+    else showResult(el,'⚠ Connected but unexpected response: '+text.substring(0,80),'warn');
+  } catch(e) {
+    showResult(el,'❌ Connection failed: '+e.message+'. Script URL check karein ya re-deploy karein.','error');
+  }
+}
+
+async function testDriveUpload() {
+  const url = document.getElementById('cfgUrl').value.trim();
+  const folderId = document.getElementById('cfgDriveFolder').value.trim();
+  const el = document.getElementById('driveTestResult');
+  if (!url) { showResult(el,'Pehle Apps Script URL daalein!','error'); return; }
+  showResult(el,'Testing Drive upload...','info');
+  try {
+    // Upload a tiny test file (1x1 white PNG, ~70 bytes)
+    const testPng = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI6QAAAABJRU5ErkJggg==';
+    const payload = {
+      type: 'upload',
+      fileName: 'DRAIPL_CONNECTION_TEST.png',
+      fileData: testPng,
+      mimeType: 'image/png',
+      folderId: folderId
+    };
+    const r = await fetch(url, { method:'POST', body:JSON.stringify(payload), headers:{'Content-Type':'text/plain'} });
+    const text = await r.text();
+    let data; try{ data=JSON.parse(text); }catch(e){ throw new Error('Response parse failed: '+text.substring(0,80)); }
+    if (data.success) {
+      showResult(el, `✓ Drive upload successful! <a href="${data.fileUrl}" target="_blank" style="color:var(--rfa);font-weight:700">Test file dekhen →</a>`, 'success');
+    } else {
+      showResult(el, '❌ Drive upload failed: '+(data.error||'Unknown error')+'. Drive API enabled hai? Folder ID sahi hai?', 'error');
+    }
+  } catch(e) {
+    showResult(el,'❌ Test failed: '+e.message,'error');
+  }
+}
+
+function showResult(el, msg, type) {
+  const colors = {
+    success:'background:#e8f5ee;color:#1a5c2a;border:1px solid #a8d5b5',
+    error:'background:#fde8e6;color:#8b1a0e;border:1px solid #f5c5bf',
+    warn:'background:#fff3e0;color:#7d4e0a;border:1px solid #f5cba7',
+    info:'background:#e8ecf8;color:#1a2c6b;border:1px solid #b0bfdf'
+  };
+  el.style.cssText = colors[type]+';padding:5px 9px;border-radius:3px;display:block';
+  el.innerHTML = msg;
+}
+function closeConfig(){document.getElementById('configModal').classList.remove('open');}
+function saveConfig(){
+  const url=document.getElementById('cfgUrl').value.trim();
+  if(!url){alert('URL zaroori hai!');return;}
+  cfg.scriptUrl=url;
+  cfg.driveFolder=document.getElementById('cfgDriveFolder').value.trim();
+  cfg.rfaPrefix=document.getElementById('cfgRfaPrefix').value.trim()||'DRAIPL/NWS/RFA/2026';
+  cfg.indentPrefix=document.getElementById('cfgIndentPrefix').value.trim().toUpperCase()||'NWS';
+  localStorage.setItem('draiplCfg2',JSON.stringify(cfg));
+  updateSheetsStatus();
+  closeConfig();
+  showToast('✓ Configuration saved!');
+  loadCfg();
+}
+document.getElementById('configModal').addEventListener('click',function(e){if(e.target===this)closeConfig();});
+document.getElementById('apprModal').addEventListener('click',function(e){if(e.target===this)closeApprModal();});
+
+// ══════════════════════════════════════════════════
+//  TOAST + MISC
+// ══════════════════════════════════════════════════
+let toastT;
+function showToast(msg,isErr=false,loading=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast show'+(isErr?' err':'');
+  clearTimeout(toastT);
+  if(!loading) toastT=setTimeout(()=>t.classList.remove('show'),3500);
+}
+const sEl=document.createElement('style');
+sEl.textContent='@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
+document.head.appendChild(sEl);
+</script>
+
+<!-- ══ PWA INSTALL BUTTON ══ -->
+<div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;background:linear-gradient(135deg,#1a2744,#2c3e6b);color:#fff;padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -4px 20px rgba(0,0,0,0.3);flex-wrap:wrap">
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="width:36px;height:36px;background:#c0392b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:serif;font-weight:700;font-size:14px;flex-shrink:0">DR</div>
+    <div>
+      <div style="font-weight:700;font-size:13px">DRAIPL FMS Install Karein</div>
+      <div style="font-size:11px;color:#8ab">Home screen pe app ki tarah use karein — offline bhi!</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button onclick="dismissInstall()" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:7px 14px;border-radius:4px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif">Baad Mein</button>
+    <button onclick="installPWA()" style="background:#27ae60;border:none;color:#fff;padding:7px 18px;border-radius:4px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif">📲 Install Karein</button>
+  </div>
+</div>
+
+<!-- iOS Install Instructions (shows only on iOS Safari) -->
+<div id="iosInstallBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;background:#1a2744;color:#fff;padding:14px 16px;text-align:center;box-shadow:0 -4px 20px rgba(0,0,0,0.3)">
+  <div style="font-weight:700;font-size:13px;margin-bottom:4px">📲 iPhone/iPad pe Install Karein</div>
+  <div style="font-size:12px;color:#8ab;margin-bottom:10px">Safari mein <strong style="color:#fff">Share button (↑)</strong> dabayein → <strong style="color:#fff">"Add to Home Screen"</strong> select karein</div>
+  <button onclick="document.getElementById('iosInstallBanner').style.display='none'" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:6px 20px;border-radius:4px;font-size:12px;cursor:pointer;font-family:'Source Sans 3',sans-serif">Theek Hai</button>
+</div>
+
+<script>
+// ══ PWA INSTALL LOGIC ══
+let deferredPrompt = null;
+
+// Android/Chrome — capture install prompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show banner after 3 seconds
+  setTimeout(() => {
+    const banner = document.getElementById('installBanner');
+    if (banner && !localStorage.getItem('pwaInstallDismissed')) {
+      banner.style.display = 'flex';
+    }
+  }, 3000);
+});
+
+// iOS Safari detection
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+function isInStandaloneMode() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  // Show iOS instructions if on iOS and not already installed
+  if (isIOS() && !isInStandaloneMode() && !localStorage.getItem('iosInstallDismissed')) {
+    setTimeout(() => {
+      document.getElementById('iosInstallBanner').style.display = 'block';
+    }, 4000);
+  }
+  // If already installed as PWA, hide banners
+  if (isInStandaloneMode()) {
+    document.getElementById('installBanner').style.display = 'none';
+    document.getElementById('iosInstallBanner').style.display = 'none';
+    // Add safe area padding for notch phones
+    document.querySelector('.app-bar').style.paddingTop = 'env(safe-area-inset-top)';
+  }
+});
+
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    showToast('✓ App install ho rahi hai!');
+    document.getElementById('installBanner').style.display = 'none';
+  }
+  deferredPrompt = null;
+}
+
+function dismissInstall() {
+  document.getElementById('installBanner').style.display = 'none';
+  localStorage.setItem('pwaInstallDismissed', '1');
+}
+
+// App installed event
+window.addEventListener('appinstalled', () => {
+  showToast('✓ DRAIPL FMS successfully install hua! Home screen check karein.');
+  document.getElementById('installBanner').style.display = 'none';
+  deferredPrompt = null;
+});
+
+// ══ SERVICE WORKER — Offline Support ══
+if ('serviceWorker' in navigator) {
+  // Inline service worker as blob URL
+  const swCode = `
+const CACHE = 'draipl-v1';
+const ASSETS = [self.location.href];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  // Network first, fallback to cache
+  e.respondWith(
+    fetch(e.request).then(res => {
+      if (res && res.status === 200 && e.request.method === 'GET') {
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone));
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
+  );
+});`;
+
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl  = URL.createObjectURL(swBlob);
+
+  navigator.serviceWorker.register(swUrl, { scope: './' })
+    .then(reg => {
+      console.log('SW registered:', reg.scope);
+    })
+    .catch(err => {
+      // SW registration failed — app still works online
+      console.log('SW not registered (normal for file:// protocol):', err.message);
+    });
+}
+</script>
+</body>
+</html>
